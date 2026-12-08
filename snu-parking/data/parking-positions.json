@@ -1,19 +1,20 @@
 {
   "schema": "snu-parking-positions-v1",
-  "note": "건물 번호가 하나로 특정되는 구역만 건물 대표 좌표를 임시 사용. 도로 구간, 여러 건물, 중복 번호, 미확보 번호는 위치 미지정.",
+  "note": "건물 기준 임시 좌표와 사용자가 지도에 지정한 대표 지점을 함께 관리. 실제 주차 허용 여부와 현장 검증은 별도.",
   "counts": {
-    "unassigned": 47,
-    "building_proxy": 111
+    "user_placed": 41,
+    "building_proxy": 111,
+    "unassigned": 6
   },
+  "importedFromExportedAt": "2026-12-08T20:01:55.638Z",
   "items": [
     {
       "zoneId": "PK001",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.462771998483184,
+      "longitude": 126.94968030084111,
+      "updatedAt": "2026-12-08T18:59:29.408Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK002",
@@ -71,12 +72,11 @@
     },
     {
       "zoneId": "PK008",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.461943473069304,
+      "longitude": 126.95064163035711,
+      "updatedAt": "2026-12-08T19:00:04.723Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK009",
@@ -89,30 +89,27 @@
     },
     {
       "zoneId": "PK010",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.465622723771,
+      "longitude": 126.95277280031596,
+      "updatedAt": "2026-12-08T19:03:47.570Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK011",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.465007732790255,
+      "longitude": 126.95264602066287,
+      "updatedAt": "2026-12-08T19:04:18.920Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK012",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46506124560927,
+      "longitude": 126.9512980211167,
+      "updatedAt": "2026-12-08T19:06:03.016Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK013",
@@ -125,12 +122,11 @@
     },
     {
       "zoneId": "PK014",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.464861081471,
+      "longitude": 126.9520583225095,
+      "updatedAt": "2026-12-08T19:14:05.193Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK015",
@@ -152,30 +148,27 @@
     },
     {
       "zoneId": "PK017",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46395772576167,
+      "longitude": 126.95183282870869,
+      "updatedAt": "2026-12-08T19:14:24.310Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK018",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.463390671708645,
+      "longitude": 126.95328568514685,
+      "updatedAt": "2026-12-08T19:15:43.259Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK019",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46292649601034,
+      "longitude": 126.95289600748923,
+      "updatedAt": "2026-12-08T19:16:38.558Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK020",
@@ -224,12 +217,11 @@
     },
     {
       "zoneId": "PK025",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46685556637887,
+      "longitude": 126.95458348545021,
+      "updatedAt": "2026-12-08T19:26:04.068Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK026",
@@ -260,12 +252,11 @@
     },
     {
       "zoneId": "PK029",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46558327706435,
+      "longitude": 126.95560724673189,
+      "updatedAt": "2026-12-08T19:17:35.907Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK030",
@@ -350,21 +341,19 @@
     },
     {
       "zoneId": "PK039",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46057322962254,
+      "longitude": 126.9489809869823,
+      "updatedAt": "2026-12-08T19:27:37.034Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK040",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.45983391900296,
+      "longitude": 126.94787945560532,
+      "updatedAt": "2026-12-08T19:29:16.149Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK041",
@@ -395,21 +384,19 @@
     },
     {
       "zoneId": "PK044",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46198851656674,
+      "longitude": 126.95062464589816,
+      "updatedAt": "2026-12-08T19:44:15.476Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK045",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.45750546708132,
+      "longitude": 126.94940974268701,
+      "updatedAt": "2026-12-08T19:45:38.957Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK046",
@@ -431,12 +418,11 @@
     },
     {
       "zoneId": "PK048",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.45516309677904,
+      "longitude": 126.95002729072381,
+      "updatedAt": "2026-12-08T19:46:33.157Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK049",
@@ -629,21 +615,19 @@
     },
     {
       "zoneId": "PK070",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.45572483246517,
+      "longitude": 126.95209241066128,
+      "updatedAt": "2026-12-08T19:48:12.339Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK071",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.45391152603767,
+      "longitude": 126.95204835917558,
+      "updatedAt": "2026-12-08T19:48:34.971Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK072",
@@ -674,12 +658,11 @@
     },
     {
       "zoneId": "PK075",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.458309618751954,
+      "longitude": 126.95497294525813,
+      "updatedAt": "2026-12-08T19:51:08.219Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK076",
@@ -719,12 +702,11 @@
     },
     {
       "zoneId": "PK080",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.458543110617434,
+      "longitude": 126.95299200440468,
+      "updatedAt": "2026-12-08T19:51:35.085Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK081",
@@ -782,30 +764,27 @@
     },
     {
       "zoneId": "PK087",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.4610513025938,
+      "longitude": 126.95591228381065,
+      "updatedAt": "2026-12-08T19:18:09.157Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK088",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46097926060779,
+      "longitude": 126.95601687961671,
+      "updatedAt": "2026-12-08T19:18:18.174Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK089",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.461060330623766,
+      "longitude": 126.9559603166608,
+      "updatedAt": "2026-12-08T19:18:31.091Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK090",
@@ -908,12 +887,11 @@
     },
     {
       "zoneId": "PK101",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.45430176104699,
+      "longitude": 126.95341566136,
+      "updatedAt": "2026-12-08T19:54:10.282Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK102",
@@ -926,30 +904,27 @@
     },
     {
       "zoneId": "PK103",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.459971750477074,
+      "longitude": 126.94885706339481,
+      "updatedAt": "2026-12-08T19:55:53.614Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK104",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.460722464853674,
+      "longitude": 126.95031464468157,
+      "updatedAt": "2026-12-08T20:01:52.138Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK105",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.45554362954179,
+      "longitude": 126.94968514405818,
+      "updatedAt": "2026-12-08T19:56:20.897Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK106",
@@ -989,12 +964,11 @@
     },
     {
       "zoneId": "PK110",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.45366599544334,
+      "longitude": 126.95203721394167,
+      "updatedAt": "2026-12-08T19:57:02.262Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK111",
@@ -1016,12 +990,11 @@
     },
     {
       "zoneId": "PK113",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.45331930737102,
+      "longitude": 126.95253754568155,
+      "updatedAt": "2026-12-08T19:57:37.795Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK114",
@@ -1034,12 +1007,11 @@
     },
     {
       "zoneId": "PK115",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.449311139476215,
+      "longitude": 126.95032219287053,
+      "updatedAt": "2026-12-08T20:01:34.722Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK116",
@@ -1079,30 +1051,27 @@
     },
     {
       "zoneId": "PK120",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.453441285949836,
+      "longitude": 126.9533964166171,
+      "updatedAt": "2026-12-08T19:58:05.527Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK121",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.45283936415592,
+      "longitude": 126.95215641127324,
+      "updatedAt": "2026-12-08T19:59:11.059Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK122",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.45620364061999,
+      "longitude": 126.95533870907994,
+      "updatedAt": "2026-12-08T19:58:26.593Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK123",
@@ -1178,12 +1147,11 @@
     },
     {
       "zoneId": "PK131",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.4573995197323,
+      "longitude": 126.95477287076727,
+      "updatedAt": "2026-12-08T20:00:56.789Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK132",
@@ -1196,12 +1164,11 @@
     },
     {
       "zoneId": "PK133",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.463269598249035,
+      "longitude": 126.95473259909711,
+      "updatedAt": "2026-12-08T19:59:41.958Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK134",
@@ -1223,21 +1190,19 @@
     },
     {
       "zoneId": "PK136",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46383952797558,
+      "longitude": 126.95483681298772,
+      "updatedAt": "2026-12-08T19:24:39.752Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK137",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46383952689556,
+      "longitude": 126.95483398711022,
+      "updatedAt": "2026-12-08T19:24:23.635Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK138",
@@ -1304,12 +1269,11 @@
     },
     {
       "zoneId": "PK145",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.466349944849945,
+      "longitude": 126.95191607316409,
+      "updatedAt": "2026-12-08T20:00:39.873Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK146",
@@ -1367,12 +1331,11 @@
     },
     {
       "zoneId": "PK152",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46724835284178,
+      "longitude": 126.95106204382188,
+      "updatedAt": "2026-12-08T19:24:02.869Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK153",
@@ -1385,21 +1348,19 @@
     },
     {
       "zoneId": "PK154",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.463036810154826,
+      "longitude": 126.95876239862358,
+      "updatedAt": "2026-12-08T19:08:26.930Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK155",
-      "status": "unassigned",
-      "latitude": null,
-      "longitude": null,
-      "sourceBuildingId": null,
-      "sourceBuildingNumber": null,
-      "note": "지도에서 대표 위치를 지정해야 합니다."
+      "status": "user_placed",
+      "latitude": 37.46295357954138,
+      "longitude": 126.95908741649093,
+      "updatedAt": "2026-12-08T19:09:06.964Z",
+      "note": "사용자가 지도에서 지정한 구역 대표 지점. 현장 검증 여부 미확인."
     },
     {
       "zoneId": "PK156",
