@@ -1,5 +1,5 @@
-import {destinationMapLinks} from './destination-core.mjs?v=20261209-map2';
-import {createParkingOverlayLayer} from './parking-overlays.mjs?v=20261209-map2';
+import {destinationMapLinks} from './destination-core.mjs?v=20261209-trip1';
+import {createParkingOverlayLayer} from './parking-overlays.mjs?v=20261209-trip1';
 
 export function createKakaoSDKLoader({appKey,windowObject=globalThis.window,documentObject=globalThis.document,timeoutMs=20000}) {
   let cached;

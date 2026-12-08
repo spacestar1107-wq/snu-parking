@@ -1,9 +1,9 @@
-import {filterZones,simulatedVacancy,validVacancy} from './core.mjs?v=20261209-map2';
-import {createParkingLocationEditor} from './parking-location.js?v=20261209-map2';
-import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-map2';
-import {publishParkingMapRows} from './parking-map-state.mjs?v=20261209-map2';
+import {filterZones,simulatedVacancy,validVacancy} from './core.mjs?v=20261209-trip1';
+import {createParkingLocationEditor} from './parking-location.js?v=20261209-trip1';
+import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-trip1';
+import {publishParkingMapRows,publishPlannerRows} from './parking-map-state.mjs?v=20261209-trip1';
 const $ = id => document.getElementById(id);
-$('appVersion').textContent='실행 버전: 20261209-map2';
+$('appVersion').textContent='실행 버전: 20261209-trip1';
 const labels={general:'일반',accessible:'장애인',compact:'경차 / 하이브리드',charging:'전기차 충전'};
 const storageKey='snu-parking-simulation-v1';
 let rows=[],active=null,sim={};
@@ -19,6 +19,7 @@ const result=filterZones(rows,{query:q,type,category:$('category').value,group:$
 $('count').textContent=`${number(result.length)}개 구역 · 선택 유형 ${number(result.reduce((s,r)=>s+r[type],0))}면`;
 $('cards').replaceChildren();$('empty').hidden=result.length>0;
 publishParkingMapRows(result.map(zone=>({...zone,position:positionEditor.get(zone.id)})));
+publishPlannerRows(rows.map(zone=>({...zone,position:positionEditor.get(zone.id)})));
 for(const r of result){const card=el('article',undefined,'card'),top=el('div',undefined,'card-top');top.append(el('span',r.group),el('span',r.id));const bottom=el('div',undefined,'card-bottom'),n=el('span',number(r[type]),'card-number');n.append(el('small',type==='capacity'?'전체 주차면':labels[type]+' 주차면'));const button=el('button','자세히 보기');button.setAttribute('aria-label',r.name+' 자세히 보기');button.onclick=()=>openDetail(r);bottom.append(n,button);card.append(top,el('h3',r.name),bottom,el('p',parkingPositionLabel(positionEditor.get(r.id)),'location-line'));if(type!=='capacity'&&value(r,type)!==null)card.append(el('p',`모의 빈자리 ${value(r,type)}면 · 실제 정보 아님`,'sim-line'));$('cards').append(card);}
 }
 function updateSim(){const type=$('simType').value,free=value(active,type);$('free').max=active[type];$('free').value=free??'';$('simHint').textContent=`설정 가능 범위: 0~${active[type]}면. 미입력은 미설정입니다.`;$('saved').textContent='';}

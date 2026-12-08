@@ -4,14 +4,14 @@ import unittest
 from urllib.request import Request, urlopen
 from serve import ROOT, make_server
 
-VERSION = '20261209-map2'
+VERSION = '20261209-trip1'
 
 
 class ServingTests(unittest.TestCase):
     def test_browser_graph_uses_one_version(self):
         html = (ROOT / 'index.html').read_text()
         entries = re.findall(r'<script type="module" src="([^"]+)"', html)
-        self.assertEqual(len(entries), 2)
+        self.assertEqual(len(entries), 3)
         self.assertIn(f'style.css?v={VERSION}', html)
         visited = set()
         def check(url):
