@@ -1,10 +1,31 @@
 import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs';
 import {createKakaoMapView} from './kakao-map.mjs';
 import {loadKakaoSDK} from './kakao-runtime.js';
+import {subscribeParkingMapRows} from './parking-map-state.mjs';
+import {parkingGroupsForMap} from './parking-map-core.mjs';
+import {parkingPositionLabel} from './parking-location-core.mjs';
 const $=id=>document.getElementById(id);
 let items=[];
 let selectionRevision=0;
-const mapView=createKakaoMapView($('destinationMap'),{loadSDK:loadKakaoSDK});
+function openParkingZone(id){window.dispatchEvent(new CustomEvent('parking-zone-open',{detail:{id}}));}
+function showParkingGroup(group){
+  if(group.zones.length===1){openParkingZone(group.zones[0].id);return;}
+  const host=$('mapParkingChoices');host.replaceChildren();
+  const heading=document.createElement('p');heading.textContent='가까이 모인 주차 구역 중 선택해 주세요.';host.append(heading);
+  for(const zone of group.zones){
+    const button=document.createElement('button');button.type='button';
+    button.textContent=`${zone.name} · 전체 ${zone.capacity}면 · ${parkingPositionLabel(zone.position)}`;
+    button.onclick=()=>openParkingZone(zone.id);host.append(button);
+  }
+  host.hidden=false;host.querySelector('button')?.focus();
+}
+const mapView=createKakaoMapView($('destinationMap'),{loadSDK:loadKakaoSDK,onSelectParkingGroup:showParkingGroup});
+subscribeParkingMapRows(rows=>{
+  const groups=parkingGroupsForMap(rows),count=groups.reduce((sum,g)=>sum+g.zones.length,0);
+  mapView.setParkingGroups(groups);
+  $('mapParkingCount').textContent=`현재 목록에서 주차 ${count}개 구역 표시 · 가까운 지점은 묶어서 표시`;
+  $('mapParkingChoices').hidden=true;$('mapParkingChoices').replaceChildren();
+});
 window.addEventListener('resize',()=>mapView.resize());
 function clearSelection(){
   selectionRevision++;mapView.clear();
@@ -12,6 +33,7 @@ function clearSelection(){
   $('destinationMapStatus').textContent='';$('destinationMapStatus').hidden=true;
   $('destinationMap').setAttribute('aria-label','선택한 목적지 지도');
   $('destinationMapLink').removeAttribute('href');
+  $('mapParkingChoices').hidden=true;$('mapParkingChoices').replaceChildren();
 }
 function populate(){
   const result=filterDestinations(items,$('destinationSearch').value);
@@ -27,6 +49,7 @@ $('destinationSelect').addEventListener('change',async()=>{
   const item=items.find(r=>r.id===$('destinationSelect').value);
   if(!item){clearSelection();return;}
   const revision=++selectionRevision;
+  $('mapParkingChoices').hidden=true;$('mapParkingChoices').replaceChildren();
   const links=destinationMapLinks(item);
   $('destinationName').textContent=`${item.buildingNumber?item.buildingNumber+'동 · ':''}${item.name}`;
   $('destinationCoordinate').textContent=`위도 ${item.latitude.toFixed(6)} / 경도 ${item.longitude.toFixed(6)}`;

@@ -1,6 +1,7 @@
 import {filterZones,simulatedVacancy,validVacancy} from './core.mjs';
 import {createParkingLocationEditor} from './parking-location.js';
 import {parkingPositionLabel} from './parking-location-core.mjs';
+import {publishParkingMapRows} from './parking-map-state.mjs';
 const $ = id => document.getElementById(id);
 const labels={general:'일반',accessible:'장애인',compact:'경차 / 하이브리드',charging:'전기차 충전'};
 const storageKey='snu-parking-simulation-v1';
@@ -16,10 +17,12 @@ const q=$('search').value.trim().toLowerCase(),type=$('type').value;
 const result=filterZones(rows,{query:q,type,category:$('category').value,group:$('group').value,hideZero:$('hideZero').checked}).filter(r=>!$('onlyMissingPositions').checked||positionEditor.get(r.id).status==='unassigned');
 $('count').textContent=`${number(result.length)}개 구역 · 선택 유형 ${number(result.reduce((s,r)=>s+r[type],0))}면`;
 $('cards').replaceChildren();$('empty').hidden=result.length>0;
+publishParkingMapRows(result.map(zone=>({...zone,position:positionEditor.get(zone.id)})));
 for(const r of result){const card=el('article',undefined,'card'),top=el('div',undefined,'card-top');top.append(el('span',r.group),el('span',r.id));const bottom=el('div',undefined,'card-bottom'),n=el('span',number(r[type]),'card-number');n.append(el('small',type==='capacity'?'전체 주차면':labels[type]+' 주차면'));const button=el('button','자세히 보기');button.setAttribute('aria-label',r.name+' 자세히 보기');button.onclick=()=>openDetail(r);bottom.append(n,button);card.append(top,el('h3',r.name),bottom,el('p',parkingPositionLabel(positionEditor.get(r.id)),'location-line'));if(type!=='capacity'&&value(r,type)!==null)card.append(el('p',`모의 빈자리 ${value(r,type)}면 · 실제 정보 아님`,'sim-line'));$('cards').append(card);}
 }
 function updateSim(){const type=$('simType').value,free=value(active,type);$('free').max=active[type];$('free').value=free??'';$('simHint').textContent=`설정 가능 범위: 0~${active[type]}면. 미입력은 미설정입니다.`;$('saved').textContent='';}
 function openDetail(r){active=r;$('detailTitle').textContent=r.name;$('detailGroup').textContent=`${r.group} · ${r.id} · ${r.source}`;$('breakdown').replaceChildren();for(const [key,label]of Object.entries(labels)){const d=el('div',label);d.append(el('strong',r[key]+'면'));$('breakdown').append(d);}updateSim();$('detail').showModal();positionEditor.open(r);}
+window.addEventListener('parking-zone-open',event=>{const zone=rows.find(r=>r.id===event.detail?.id);if(zone&&!$('detail').open)openDetail(zone);});
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(sim));return true;}catch{$('saved').textContent='브라우저 저장 공간에 접근할 수 없어 저장하지 못했어요.';return false;}}
 $('close').onclick=()=>$('detail').close();$('simType').onchange=updateSim;
 $('save').onclick=()=>{const type=$('simType').value,raw=$('free').value,n=Number(raw);if(!validVacancy(raw,active[type])){$('saved').textContent=`0~${active[type]} 사이의 정수를 입력해 주세요.`;return;}if(!sim[active.id]||typeof sim[active.id]!=='object')sim[active.id]={};sim[active.id][type]=n;if(persist())$('saved').textContent='이 브라우저에 모의 설정을 저장했어요.';render();};
