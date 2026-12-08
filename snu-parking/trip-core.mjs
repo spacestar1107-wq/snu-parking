@@ -1,5 +1,5 @@
-import {validParkingPoint} from './parking-location-core.mjs?v=20261209-trip1';
-import {simulatedVacancy} from './core.mjs?v=20261209-trip1';
+import {validParkingPoint} from './parking-location-core.mjs?v=20261209-walk1';
+import {simulatedVacancy} from './core.mjs?v=20261209-walk1';
 
 export function eligibleTypes({fuel='ordinary',compact=false,accessible=false,charging=false}={}) {
   if(charging)return fuel==='electric'?['charging']:[];

@@ -1,9 +1,11 @@
-import {subscribePlannerRows} from './parking-map-state.mjs?v=20261209-trip1';
-import {parkingCandidates,routeLink} from './trip-core.mjs?v=20261209-trip1';
-import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-trip1';
-import {createOriginPicker} from './origin-picker.js?v=20261209-trip1';
+import {buildWalkingGraph,createWalkingRouter,rankByWalking} from './walking-core.mjs?v=20261209-walk1';
+import {createWalkingData} from './walking-data.js?v=20261209-walk1';
+import {subscribePlannerRows} from './parking-map-state.mjs?v=20261209-walk1';
+import {parkingCandidates,routeLink} from './trip-core.mjs?v=20261209-walk1';
+import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-walk1';
+import {createOriginPicker} from './origin-picker.js?v=20261209-walk1';
 const $=id=>document.getElementById(id),labels={general:'일반',compact:'경차·하이브리드',accessible:'장애인 전용',charging:'전기차 충전'};
-let rows=[],destination=null,submitted=false,shown=6;
+let rows=[],destination=null,submitted=false,shown=6,osm=null,walkingGraph=null,graphAvoidSteps=null;
 const origin=createOriginPicker({onChange:()=>{if(submitted)render();}});
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 function profile(){return {fuel:$('vehicleFuel').value,compact:$('vehicleCompact').checked,accessible:$('vehicleAccessible').checked,charging:$('vehicleCharging').checked};}
@@ -11,14 +13,29 @@ function simulation(){try{return JSON.parse(localStorage.getItem('snu-parking-si
 function render(){
   const host=$('tripCards');host.replaceChildren();$('tripResults').hidden=false;
   if(!destination){window.dispatchEvent(new CustomEvent('parking-candidates',{detail:[]}));$('tripStatus').textContent='목적지 건물을 먼저 선택해 주세요.';$('tripMore').hidden=true;return;}
-  const candidates=parkingCandidates(rows,destination,profile(),simulation(),$('onlySimulatedFree').checked);
+  let candidates=parkingCandidates(rows,destination,profile(),simulation(),$('onlySimulatedFree').checked);
+  const useWalking=$('parkingSort').value==='walking'&&osm;
+  let unresolved=[];
+  window.dispatchEvent(new CustomEvent('walking-route-selected',{detail:null}));
+  if(useWalking){
+    try{
+      const avoidSteps=$('avoidSteps').checked;
+      if(!walkingGraph||graphAvoidSteps!==avoidSteps){walkingGraph=buildWalkingGraph(osm,{avoidSteps});graphAvoidSteps=avoidSteps;}
+      const ranked=rankByWalking(candidates,createWalkingRouter(walkingGraph,destination));candidates=ranked.routed;unresolved=ranked.unresolved;
+    }catch{unresolved=candidates;candidates=[];}
+  }
+  $('walkingUnresolved').hidden=!unresolved.length;$('walkingUnresolvedList').replaceChildren();
+  $('walkingUnresolvedCount').textContent=`경로 연결을 확인하지 못한 구역 ${unresolved.length}곳`;
+  for(const zone of unresolved){const li=node('li'),link=node('a',zone.name+' · 카카오맵 도보 길찾기 ↗');link.href=routeLink({...zone.position,name:zone.name},destination,'walk');link.target='_blank';link.rel='noopener noreferrer';li.append(link);$('walkingUnresolvedList').append(li);}
+
   window.dispatchEvent(new CustomEvent('parking-candidates',{detail:candidates}));
-  $('tripStatus').textContent=candidates.length?`${destination.name} 주변 후보 ${candidates.length}곳 · 직선거리 순 · ${Math.min(shown,candidates.length)}곳 표시`:'조건에 맞는 주차 구역이 없어요. 차량 조건이나 모의 빈자리 필터를 바꿔 주세요.';
+  $('tripStatus').textContent=candidates.length?`${destination.name} 주변 후보 ${candidates.length}곳 · ${useWalking?'보행로 기반 추정거리 순':'직선거리 순'} · ${Math.min(shown,candidates.length)}곳 표시`:(unresolved.length?'보행로 경로를 계산할 수 있는 후보가 없어요. 아래 미연결 구역을 확인하거나 직선거리 순으로 바꿔 주세요.':'조건에 맞는 주차 구역이 없어요. 차량 조건이나 모의 빈자리 필터를 바꿔 주세요.');
   $('tripMore').hidden=candidates.length<=shown;
   for(const [index,zone] of candidates.slice(0,shown).entries()){
     const card=node('article',undefined,'trip-card'),top=node('div',undefined,'trip-card-heading');
     top.append(node('span',String(index+1).padStart(2,'0'),'trip-rank'),node('h3',zone.name));
-    card.append(top,node('p',`목적지까지 직선 약 ${Math.round(zone.distance)}m`,'trip-distance'));
+    card.append(top,node('p',zone.walking?`보행로 기반 추정 약 ${Math.round(zone.walking.distance)}m`:`목적지까지 직선 약 ${Math.round(zone.distance)}m`,'trip-distance'));
+    if(zone.walking)card.append(node('p',`보행로 ${Math.round(zone.walking.networkMeters)}m + 접속 구간 직선 추정 ${Math.round(zone.walking.connectorMeters)}m${zone.walking.hasSteps?' · 계단 포함':''}`,'walking-breakdown'));
     const specs=node('div',undefined,'trip-specs');for(const space of zone.spaces)specs.append(node('span',`${labels[space.type]} ${space.capacity}면`));card.append(specs);
     card.append(node('p',zone.simulatedFree===null?'빈자리 미확인':`모의 빈자리 ${zone.simulatedFree}면${zone.hasUnknown?' · 일부 유형 미설정':''} · 실제 정보 아님`,'trip-vacancy'));
     card.append(node('p',parkingPositionLabel(zone.position),'location-line'));
@@ -27,6 +44,7 @@ function render(){
     if(origin.get())route('① 출발지 → 주차 · 자동차 ↗',origin.get(),parking,'car');
     else {const button=node('button','출발 위치를 먼저 선택해 주세요');button.type='button';button.onclick=()=>{$('chooseOrigin').focus();$('originControls').scrollIntoView({behavior:'smooth',block:'center'});};actions.append(button);}
     route('② 주차 → 목적지 · 도보 ↗',parking,destination,'walk');
+    if(zone.walking){const preview=node('button','앱 지도에서 보행 경로 보기');preview.type='button';preview.onclick=()=>{window.dispatchEvent(new CustomEvent('walking-route-selected',{detail:{route:zone.walking,name:zone.name}}));$('destinationMap').scrollIntoView({behavior:'smooth',block:'center'});};actions.append(preview);}
     const details=node('button','주차 구역 상세');details.type='button';details.onclick=()=>window.dispatchEvent(new CustomEvent('parking-zone-open',{detail:{id:zone.id}}));actions.append(details);card.append(actions);host.append(card);
   }
 }
@@ -35,8 +53,15 @@ window.addEventListener('destination-selected',event=>{destination=event.detail;
 window.addEventListener('parking-simulation-changed',()=>{if(submitted)render();});
 $('findParking').onclick=()=>{submitted=true;shown=6;render();if(destination)$('tripResults').scrollIntoView({behavior:'smooth',block:'start'});else $('destinationSelect').focus();};
 $('tripMore').onclick=()=>{shown+=6;render();};
-for(const id of ['vehicleFuel','vehicleCompact','vehicleAccessible','vehicleCharging','onlySimulatedFree'])$(id).addEventListener('change',()=>{
+for(const id of ['vehicleFuel','vehicleCompact','vehicleAccessible','vehicleCharging','onlySimulatedFree','parkingSort','avoidSteps'])$(id).addEventListener('change',()=>{
   if(id==='vehicleFuel'){$('vehicleCharging').disabled=$('vehicleFuel').value!=='electric';if($('vehicleCharging').disabled)$('vehicleCharging').checked=false;}
   shown=6;if(submitted)render();
 });
 $('entrance').addEventListener('change',()=>{$('entranceHint').textContent=$('entrance').value==='inside'?'캠퍼스 안의 현재 위치를 출발점으로 선택해 주세요.':'선택한 진입문 주변의 실제 출발점을 현재 위치 또는 지도에서 지정해 주세요.';});
+
+createWalkingData({onChange:data=>{
+  osm=data;walkingGraph=null;
+  $('walkingSortOption').disabled=false;$('parkingSort').value='walking';
+  $('walkingMethodNote').textContent='보행로 기반 추정거리로 비교해요. 주차점·건물 대표점과 보행로 사이의 접속 구간(각 최대 60m)은 직선 추정이며 통행 가능 여부가 미확인입니다. 실제 최단 보행거리나 빈자리를 보장하지 않아요.';
+  if(submitted){shown=6;render();}
+}});

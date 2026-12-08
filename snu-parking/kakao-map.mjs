@@ -1,5 +1,6 @@
-import {destinationMapLinks} from './destination-core.mjs?v=20261209-trip1';
-import {createParkingOverlayLayer} from './parking-overlays.mjs?v=20261209-trip1';
+import {createWalkingRouteLayer} from './walking-layer.mjs?v=20261209-walk1';
+import {destinationMapLinks} from './destination-core.mjs?v=20261209-walk1';
+import {createParkingOverlayLayer} from './parking-overlays.mjs?v=20261209-walk1';
 
 export function createKakaoSDKLoader({appKey,windowObject=globalThis.window,documentObject=globalThis.document,timeoutMs=20000}) {
   let cached;
@@ -36,7 +37,7 @@ export function createKakaoSDKLoader({appKey,windowObject=globalThis.window,docu
 }
 
 export function createKakaoMapView(container,{loadSDK,onSelectParkingGroup=()=>{},documentObject=globalThis.document}) {
-  let map,marker,currentPoint,revision=0,parkingLayer,parkingGroups=[];
+  let map,marker,currentPoint,revision=0,parkingLayer,parkingGroups=[],routeLayer,walkingRoute=null;
   return {
     async show(item) {
       destinationMapLinks(item); // 좌표를 검사한 후 SDK를 요청합니다.
@@ -48,16 +49,19 @@ export function createKakaoMapView(container,{loadSDK,onSelectParkingGroup=()=>{
         map=new maps.Map(container,{center:point,level:4});
         if(maps.ZoomControl&&maps.ControlPosition)map.addControl(new maps.ZoomControl(),maps.ControlPosition.RIGHT);
       }
+      if(!routeLayer)routeLayer=createWalkingRouteLayer(map,maps);
       if(!parkingLayer&&maps.CustomOverlay)parkingLayer=createParkingOverlayLayer(map,maps,{documentObject,onSelectGroup:onSelectParkingGroup});
       if(!marker)marker=new maps.Marker({position:point,title:item.name});
       marker.setPosition(point);marker.setTitle(item.name);marker.setMap(map);
       marker.setZIndex?.(10);
       currentPoint=point;map.relayout();map.setLevel(4);map.setCenter(point);
       parkingLayer?.render(parkingGroups);
+      if(walkingRoute)routeLayer.show(walkingRoute);
       return true;
     },
+    setWalkingRoute(route){walkingRoute=route;if(route)routeLayer?.show(route);else routeLayer?.clear();},
     setParkingGroups(groups){parkingGroups=groups;if(currentPoint)parkingLayer?.render(groups);},
-    clear(){revision++;currentPoint=undefined;marker?.setMap(null);parkingLayer?.clear();},
+    clear(){revision++;currentPoint=undefined;marker?.setMap(null);parkingLayer?.clear();walkingRoute=null;routeLayer?.clear();},
     resize(){if(map&&currentPoint){map.relayout();map.setCenter(currentPoint);}}
   };
 }

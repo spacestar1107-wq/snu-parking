@@ -1,9 +1,9 @@
-import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs?v=20261209-trip1';
-import {createKakaoMapView} from './kakao-map.mjs?v=20261209-trip1';
-import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-trip1';
-import {subscribeParkingMapRows} from './parking-map-state.mjs?v=20261209-trip1';
-import {parkingGroupsForMap} from './parking-map-core.mjs?v=20261209-trip1';
-import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-trip1';
+import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs?v=20261209-walk1';
+import {createKakaoMapView} from './kakao-map.mjs?v=20261209-walk1';
+import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-walk1';
+import {subscribeParkingMapRows} from './parking-map-state.mjs?v=20261209-walk1';
+import {parkingGroupsForMap} from './parking-map-core.mjs?v=20261209-walk1';
+import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-walk1';
 const $=id=>document.getElementById(id);
 let items=[];
 let selectionRevision=0;
@@ -31,6 +31,11 @@ window.addEventListener('parking-candidates',event=>{
   plannerRows=event.detail;
   const groups=parkingGroupsForMap(plannerRows);mapView.setParkingGroups(groups);
   $('mapParkingCount').textContent=`조건에 맞는 주차 후보 ${plannerRows.length}개 구역 표시 · 가까운 지점은 묶어서 표시`;
+});
+window.addEventListener('walking-route-selected',event=>{
+  mapView.setWalkingRoute(event.detail?.route??null);
+  $('walkingRouteLegend').hidden=!event.detail;
+  $('walkingRouteTitle').textContent=event.detail?event.detail.name+' → '+$('destinationName').textContent:'';
 });
 window.addEventListener('resize',()=>mapView.resize());
 function clearSelection(){
