@@ -1,10 +1,10 @@
 import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs';
-import {createKakaoSDKLoader,createKakaoMapView} from './kakao-map.mjs';
-import {kakaoJavaScriptKey} from './map-config.js';
+import {createKakaoMapView} from './kakao-map.mjs';
+import {loadKakaoSDK} from './kakao-runtime.js';
 const $=id=>document.getElementById(id);
 let items=[];
 let selectionRevision=0;
-const mapView=createKakaoMapView($('destinationMap'),{loadSDK:createKakaoSDKLoader({appKey:kakaoJavaScriptKey})});
+const mapView=createKakaoMapView($('destinationMap'),{loadSDK:loadKakaoSDK});
 window.addEventListener('resize',()=>mapView.resize());
 function clearSelection(){
   selectionRevision++;mapView.clear();

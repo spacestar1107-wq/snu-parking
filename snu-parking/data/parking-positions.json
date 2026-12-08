@@ -1,0 +1,1432 @@
+{
+  "schema": "snu-parking-positions-v1",
+  "note": "건물 번호가 하나로 특정되는 구역만 건물 대표 좌표를 임시 사용. 도로 구간, 여러 건물, 중복 번호, 미확보 번호는 위치 미지정.",
+  "counts": {
+    "unassigned": 47,
+    "building_proxy": 111
+  },
+  "items": [
+    {
+      "zoneId": "PK001",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK002",
+      "status": "building_proxy",
+      "latitude": 37.463285730075356,
+      "longitude": 126.95008586657315,
+      "sourceBuildingId": "osm:231168241",
+      "sourceBuildingNumber": "101",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK003",
+      "status": "building_proxy",
+      "latitude": 37.463285730075356,
+      "longitude": 126.95008586657315,
+      "sourceBuildingId": "osm:231168241",
+      "sourceBuildingNumber": "101",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK004",
+      "status": "building_proxy",
+      "latitude": 37.463542760502506,
+      "longitude": 126.94956364235632,
+      "sourceBuildingId": "osm:231168242",
+      "sourceBuildingNumber": "67",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK005",
+      "status": "building_proxy",
+      "latitude": 37.462753527500496,
+      "longitude": 126.95094145775838,
+      "sourceBuildingId": "osm:238935654",
+      "sourceBuildingNumber": "16-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK006",
+      "status": "building_proxy",
+      "latitude": 37.46360494744083,
+      "longitude": 126.9510578188011,
+      "sourceBuildingId": "osm:231167704",
+      "sourceBuildingNumber": "16",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK007",
+      "status": "building_proxy",
+      "latitude": 37.462509350000005,
+      "longitude": 126.95103822664035,
+      "sourceBuildingId": "osm:6808893",
+      "sourceBuildingNumber": "15-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK008",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK009",
+      "status": "building_proxy",
+      "latitude": 37.4614577,
+      "longitude": 126.95105351553572,
+      "sourceBuildingId": "osm:167984629",
+      "sourceBuildingNumber": "73",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK010",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK011",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK012",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK013",
+      "status": "building_proxy",
+      "latitude": 37.465007924399096,
+      "longitude": 126.95169628973463,
+      "sourceBuildingId": "osm:167663930",
+      "sourceBuildingNumber": "113",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK014",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK015",
+      "status": "building_proxy",
+      "latitude": 37.464485279036936,
+      "longitude": 126.95219000673647,
+      "sourceBuildingId": "osm:439693757",
+      "sourceBuildingNumber": "70",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK016",
+      "status": "building_proxy",
+      "latitude": 37.46360494744083,
+      "longitude": 126.9510578188011,
+      "sourceBuildingId": "osm:231167704",
+      "sourceBuildingNumber": "16",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK017",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK018",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK019",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK020",
+      "status": "building_proxy",
+      "latitude": 37.46431420036424,
+      "longitude": 126.95407737068896,
+      "sourceBuildingId": "osm:297046999",
+      "sourceBuildingNumber": "220",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK021",
+      "status": "building_proxy",
+      "latitude": 37.46431420036424,
+      "longitude": 126.95407737068896,
+      "sourceBuildingId": "osm:297046999",
+      "sourceBuildingNumber": "220",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK022",
+      "status": "building_proxy",
+      "latitude": 37.46431420036424,
+      "longitude": 126.95407737068896,
+      "sourceBuildingId": "osm:297046999",
+      "sourceBuildingNumber": "220",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK023",
+      "status": "building_proxy",
+      "latitude": 37.466999029623516,
+      "longitude": 126.9542274546274,
+      "sourceBuildingId": "osm:439687814",
+      "sourceBuildingNumber": "81",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK024",
+      "status": "building_proxy",
+      "latitude": 37.466999029623516,
+      "longitude": 126.9542274546274,
+      "sourceBuildingId": "osm:439687814",
+      "sourceBuildingNumber": "81",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK025",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK026",
+      "status": "building_proxy",
+      "latitude": 37.467435140148524,
+      "longitude": 126.95350565651023,
+      "sourceBuildingId": "osm:238937965",
+      "sourceBuildingNumber": "85",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK027",
+      "status": "building_proxy",
+      "latitude": 37.4665263,
+      "longitude": 126.9526805314396,
+      "sourceBuildingId": "osm:456356713",
+      "sourceBuildingNumber": "71-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK028",
+      "status": "building_proxy",
+      "latitude": 37.466299750000005,
+      "longitude": 126.9521658769115,
+      "sourceBuildingId": "osm:456356711",
+      "sourceBuildingNumber": "153",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK029",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK030",
+      "status": "building_proxy",
+      "latitude": 37.465549035787575,
+      "longitude": 126.95313788853534,
+      "sourceBuildingId": "osm:439693756",
+      "sourceBuildingNumber": "57",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK031",
+      "status": "building_proxy",
+      "latitude": 37.45953758264698,
+      "longitude": 126.94927965111941,
+      "sourceBuildingId": "osm:193893590",
+      "sourceBuildingNumber": "102",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK032",
+      "status": "building_proxy",
+      "latitude": 37.458898829999576,
+      "longitude": 126.94943642812856,
+      "sourceBuildingId": "osm:167656591",
+      "sourceBuildingNumber": "25-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK033",
+      "status": "building_proxy",
+      "latitude": 37.458898829999576,
+      "longitude": 126.94943642812856,
+      "sourceBuildingId": "osm:167656591",
+      "sourceBuildingNumber": "25-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK034",
+      "status": "building_proxy",
+      "latitude": 37.458731222544095,
+      "longitude": 126.9499579447994,
+      "sourceBuildingId": "osm:161957772",
+      "sourceBuildingNumber": "25",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK035",
+      "status": "building_proxy",
+      "latitude": 37.458731222544095,
+      "longitude": 126.9499579447994,
+      "sourceBuildingId": "osm:161957772",
+      "sourceBuildingNumber": "25",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK036",
+      "status": "building_proxy",
+      "latitude": 37.457715838157554,
+      "longitude": 126.94857619793919,
+      "sourceBuildingId": "osm:179742149",
+      "sourceBuildingNumber": "200",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK037",
+      "status": "building_proxy",
+      "latitude": 37.457715838157554,
+      "longitude": 126.94857619793919,
+      "sourceBuildingId": "osm:179742149",
+      "sourceBuildingNumber": "200",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK038",
+      "status": "building_proxy",
+      "latitude": 37.4583498633056,
+      "longitude": 126.94834295905527,
+      "sourceBuildingId": "osm:439696422",
+      "sourceBuildingNumber": "203",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK039",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK040",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK041",
+      "status": "building_proxy",
+      "latitude": 37.459992767364284,
+      "longitude": 126.95127371592092,
+      "sourceBuildingId": "osm:167609409",
+      "sourceBuildingNumber": "60",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK042",
+      "status": "building_proxy",
+      "latitude": 37.459992767364284,
+      "longitude": 126.95127371592092,
+      "sourceBuildingId": "osm:167609409",
+      "sourceBuildingNumber": "60",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK043",
+      "status": "building_proxy",
+      "latitude": 37.459992767364284,
+      "longitude": 126.95127371592092,
+      "sourceBuildingId": "osm:167609409",
+      "sourceBuildingNumber": "60",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK044",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK045",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK046",
+      "status": "building_proxy",
+      "latitude": 37.457898331169375,
+      "longitude": 126.95094966682237,
+      "sourceBuildingId": "osm:167605495",
+      "sourceBuildingNumber": "22",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK047",
+      "status": "building_proxy",
+      "latitude": 37.45682868206347,
+      "longitude": 126.95087561648658,
+      "sourceBuildingId": "osm:389628347",
+      "sourceBuildingNumber": "30",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK048",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK049",
+      "status": "building_proxy",
+      "latitude": 37.45682868206347,
+      "longitude": 126.95087561648658,
+      "sourceBuildingId": "osm:389628347",
+      "sourceBuildingNumber": "30",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK050",
+      "status": "building_proxy",
+      "latitude": 37.457060688372046,
+      "longitude": 126.94994068586234,
+      "sourceBuildingId": "osm:389628348",
+      "sourceBuildingNumber": "31",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK051",
+      "status": "building_proxy",
+      "latitude": 37.45653585,
+      "longitude": 126.95009265193622,
+      "sourceBuildingId": "osm:439703619",
+      "sourceBuildingNumber": "32",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK052",
+      "status": "building_proxy",
+      "latitude": 37.456109275434365,
+      "longitude": 126.94972484294162,
+      "sourceBuildingId": "osm:320669392",
+      "sourceBuildingNumber": "32-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK053",
+      "status": "building_proxy",
+      "latitude": 37.45622533166117,
+      "longitude": 126.95063020715915,
+      "sourceBuildingId": "osm:347804717",
+      "sourceBuildingNumber": "33",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK054",
+      "status": "building_proxy",
+      "latitude": 37.45570035504112,
+      "longitude": 126.95075116589415,
+      "sourceBuildingId": "osm:262983332",
+      "sourceBuildingNumber": "37",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK055",
+      "status": "building_proxy",
+      "latitude": 37.455519999907196,
+      "longitude": 126.9514048,
+      "sourceBuildingId": "osm:347806719",
+      "sourceBuildingNumber": "36",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK056",
+      "status": "building_proxy",
+      "latitude": 37.45600322351825,
+      "longitude": 126.9515064468397,
+      "sourceBuildingId": "osm:347806720",
+      "sourceBuildingNumber": "34",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK057",
+      "status": "building_proxy",
+      "latitude": 37.45660271590135,
+      "longitude": 126.95209222830994,
+      "sourceBuildingId": "osm:892896238",
+      "sourceBuildingNumber": "35",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK058",
+      "status": "building_proxy",
+      "latitude": 37.45771279042365,
+      "longitude": 126.95138750679108,
+      "sourceBuildingId": "osm:167595745",
+      "sourceBuildingNumber": "56",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK059",
+      "status": "building_proxy",
+      "latitude": 37.457246474093196,
+      "longitude": 126.95165675947922,
+      "sourceBuildingId": "osm:386890918",
+      "sourceBuildingNumber": "43",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK060",
+      "status": "building_proxy",
+      "latitude": 37.45721185,
+      "longitude": 126.95273560646612,
+      "sourceBuildingId": "osm:905718842",
+      "sourceBuildingNumber": "69",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK061",
+      "status": "building_proxy",
+      "latitude": 37.45678152250952,
+      "longitude": 126.95278468188303,
+      "sourceBuildingId": "osm:436516340",
+      "sourceBuildingNumber": "18",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK062",
+      "status": "building_proxy",
+      "latitude": 37.45618223775189,
+      "longitude": 126.95273670423485,
+      "sourceBuildingId": "osm:436516339",
+      "sourceBuildingNumber": "19",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK063",
+      "status": "building_proxy",
+      "latitude": 37.45486517820982,
+      "longitude": 126.95054000231454,
+      "sourceBuildingId": "osm:93549089",
+      "sourceBuildingNumber": "38",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK064",
+      "status": "building_proxy",
+      "latitude": 37.45486517820982,
+      "longitude": 126.95054000231454,
+      "sourceBuildingId": "osm:93549089",
+      "sourceBuildingNumber": "38",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK065",
+      "status": "building_proxy",
+      "latitude": 37.45477945768885,
+      "longitude": 126.95148360663104,
+      "sourceBuildingId": "osm:179742154",
+      "sourceBuildingNumber": "39",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK066",
+      "status": "building_proxy",
+      "latitude": 37.45477945768885,
+      "longitude": 126.95148360663104,
+      "sourceBuildingId": "osm:179742154",
+      "sourceBuildingNumber": "39",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK067",
+      "status": "building_proxy",
+      "latitude": 37.45477945768885,
+      "longitude": 126.95148360663104,
+      "sourceBuildingId": "osm:179742154",
+      "sourceBuildingNumber": "39",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK068",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK069",
+      "status": "building_proxy",
+      "latitude": 37.45663596501187,
+      "longitude": 126.95138907914333,
+      "sourceBuildingId": "osm:162045723",
+      "sourceBuildingNumber": "43-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK070",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK071",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK072",
+      "status": "building_proxy",
+      "latitude": 37.454987450973626,
+      "longitude": 126.95252112518632,
+      "sourceBuildingId": "osm:430040355",
+      "sourceBuildingNumber": "42",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK073",
+      "status": "building_proxy",
+      "latitude": 37.4548439543073,
+      "longitude": 126.95292920460935,
+      "sourceBuildingId": "osm:430040354",
+      "sourceBuildingNumber": "104",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK074",
+      "status": "building_proxy",
+      "latitude": 37.453521812958094,
+      "longitude": 126.95074987836149,
+      "sourceBuildingId": "osm:439703629",
+      "sourceBuildingNumber": "131",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK075",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK076",
+      "status": "building_proxy",
+      "latitude": 37.45997715812641,
+      "longitude": 126.95586548286668,
+      "sourceBuildingId": "osm:238937145",
+      "sourceBuildingNumber": "10-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK077",
+      "status": "building_proxy",
+      "latitude": 37.45997715812641,
+      "longitude": 126.95586548286668,
+      "sourceBuildingId": "osm:238937145",
+      "sourceBuildingNumber": "10-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK078",
+      "status": "building_proxy",
+      "latitude": 37.46071091805804,
+      "longitude": 126.95568894083058,
+      "sourceBuildingId": "osm:167983986",
+      "sourceBuildingNumber": "76",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK079",
+      "status": "building_proxy",
+      "latitude": 37.4592028693537,
+      "longitude": 126.95386490221308,
+      "sourceBuildingId": "osm:251646340",
+      "sourceBuildingNumber": "13",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK080",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK081",
+      "status": "building_proxy",
+      "latitude": 37.45781435021165,
+      "longitude": 126.95222202273075,
+      "sourceBuildingId": "osm:167598052",
+      "sourceBuildingNumber": "21",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK082",
+      "status": "building_proxy",
+      "latitude": 37.45819923579068,
+      "longitude": 126.95288039320106,
+      "sourceBuildingId": "osm:434754623",
+      "sourceBuildingNumber": "143",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK083",
+      "status": "building_proxy",
+      "latitude": 37.45819923579068,
+      "longitude": 126.95288039320106,
+      "sourceBuildingId": "osm:434754623",
+      "sourceBuildingNumber": "143",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK084",
+      "status": "building_proxy",
+      "latitude": 37.45819923579068,
+      "longitude": 126.95288039320106,
+      "sourceBuildingId": "osm:434754623",
+      "sourceBuildingNumber": "143",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK085",
+      "status": "building_proxy",
+      "latitude": 37.44985402733388,
+      "longitude": 126.95242951456599,
+      "sourceBuildingId": "osm:228476658",
+      "sourceBuildingNumber": "301",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK086",
+      "status": "building_proxy",
+      "latitude": 37.44985402733388,
+      "longitude": 126.95242951456599,
+      "sourceBuildingId": "osm:228476658",
+      "sourceBuildingNumber": "301",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK087",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK088",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK089",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK090",
+      "status": "building_proxy",
+      "latitude": 37.44857843011853,
+      "longitude": 126.95244150943498,
+      "sourceBuildingId": "osm:482207537",
+      "sourceBuildingNumber": "302",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK091",
+      "status": "building_proxy",
+      "latitude": 37.44857056736975,
+      "longitude": 126.95095359871169,
+      "sourceBuildingId": "osm:386890466",
+      "sourceBuildingNumber": "310",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK092",
+      "status": "building_proxy",
+      "latitude": 37.45609698869068,
+      "longitude": 126.95367334287646,
+      "sourceBuildingId": "osm:436516338",
+      "sourceBuildingNumber": "29",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK093",
+      "status": "building_proxy",
+      "latitude": 37.455270538877045,
+      "longitude": 126.95424664326369,
+      "sourceBuildingId": "osm:439704948",
+      "sourceBuildingNumber": "139-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK094",
+      "status": "building_proxy",
+      "latitude": 37.45660062775308,
+      "longitude": 126.95367971690087,
+      "sourceBuildingId": "osm:435330210",
+      "sourceBuildingNumber": "142",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK095",
+      "status": "building_proxy",
+      "latitude": 37.45566957050475,
+      "longitude": 126.95374342485711,
+      "sourceBuildingId": "osm:435330211",
+      "sourceBuildingNumber": "141",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK096",
+      "status": "building_proxy",
+      "latitude": 37.450943255817094,
+      "longitude": 126.95271520047002,
+      "sourceBuildingId": "osm:430289534",
+      "sourceBuildingNumber": "300",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK097",
+      "status": "building_proxy",
+      "latitude": 37.46036858357824,
+      "longitude": 126.95292646626754,
+      "sourceBuildingId": "osm:167983080",
+      "sourceBuildingNumber": "2",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK098",
+      "status": "building_proxy",
+      "latitude": 37.46072618843061,
+      "longitude": 126.95354264014685,
+      "sourceBuildingId": "osm:167983609",
+      "sourceBuildingNumber": "3",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK099",
+      "status": "building_proxy",
+      "latitude": 37.46015285,
+      "longitude": 126.95398924509576,
+      "sourceBuildingId": "osm:238937058",
+      "sourceBuildingNumber": "8",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK100",
+      "status": "building_proxy",
+      "latitude": 37.45980447486032,
+      "longitude": 126.95369868004776,
+      "sourceBuildingId": "osm:193893591",
+      "sourceBuildingNumber": "61",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK101",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK102",
+      "status": "building_proxy",
+      "latitude": 37.455030937934794,
+      "longitude": 126.95342506281514,
+      "sourceBuildingId": "osm:439704946",
+      "sourceBuildingNumber": "104-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK103",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK104",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK105",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK106",
+      "status": "building_proxy",
+      "latitude": 37.456867291385244,
+      "longitude": 126.94845765343146,
+      "sourceBuildingId": "osm:439703618",
+      "sourceBuildingNumber": "201",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK107",
+      "status": "building_proxy",
+      "latitude": 37.45609677893515,
+      "longitude": 126.94908322566124,
+      "sourceBuildingId": "osm:347806723",
+      "sourceBuildingNumber": "75",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK108",
+      "status": "building_proxy",
+      "latitude": 37.45423975629361,
+      "longitude": 126.95078398757363,
+      "sourceBuildingId": "osm:439703623",
+      "sourceBuildingNumber": "130",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK109",
+      "status": "building_proxy",
+      "latitude": 37.45429830213792,
+      "longitude": 126.95038987970614,
+      "sourceBuildingId": "osm:439703622",
+      "sourceBuildingNumber": "133",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK110",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK111",
+      "status": "building_proxy",
+      "latitude": 37.452827,
+      "longitude": 126.95015380000001,
+      "sourceBuildingId": "osm:439703632",
+      "sourceBuildingNumber": "47",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK112",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK113",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK114",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK115",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK116",
+      "status": "building_proxy",
+      "latitude": 37.4473282708576,
+      "longitude": 126.95058325505822,
+      "sourceBuildingId": "osm:439703637",
+      "sourceBuildingNumber": "316",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK117",
+      "status": "building_proxy",
+      "latitude": 37.4473282708576,
+      "longitude": 126.95058325505822,
+      "sourceBuildingId": "osm:439703637",
+      "sourceBuildingNumber": "316",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK118",
+      "status": "building_proxy",
+      "latitude": 37.448877134692154,
+      "longitude": 126.95165376066986,
+      "sourceBuildingId": "osm:430163191",
+      "sourceBuildingNumber": "311",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK119",
+      "status": "building_proxy",
+      "latitude": 37.45124235374675,
+      "longitude": 126.95179579227484,
+      "sourceBuildingId": "osm:430289140",
+      "sourceBuildingNumber": "313",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK120",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK121",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK122",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK123",
+      "status": "building_proxy",
+      "latitude": 37.454274992471746,
+      "longitude": 126.95353981973977,
+      "sourceBuildingId": "osm:424949442",
+      "sourceBuildingNumber": "105",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK124",
+      "status": "building_proxy",
+      "latitude": 37.45485345595078,
+      "longitude": 126.95391812459549,
+      "sourceBuildingId": "osm:430040359",
+      "sourceBuildingNumber": "132",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK125",
+      "status": "building_proxy",
+      "latitude": 37.455270538877045,
+      "longitude": 126.95424664326369,
+      "sourceBuildingId": "osm:439704948",
+      "sourceBuildingNumber": "139-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK126",
+      "status": "building_proxy",
+      "latitude": 37.45551203803208,
+      "longitude": 126.95410644712922,
+      "sourceBuildingId": "osm:436516337",
+      "sourceBuildingNumber": "139",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK127",
+      "status": "building_proxy",
+      "latitude": 37.455784599924996,
+      "longitude": 126.95466946252394,
+      "sourceBuildingId": "osm:436516336",
+      "sourceBuildingNumber": "138",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK128",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK129",
+      "status": "building_proxy",
+      "latitude": 37.45660164616596,
+      "longitude": 126.95403945223512,
+      "sourceBuildingId": "osm:436516327",
+      "sourceBuildingNumber": "66",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK130",
+      "status": "building_proxy",
+      "latitude": 37.45660164616596,
+      "longitude": 126.95403945223512,
+      "sourceBuildingId": "osm:436516327",
+      "sourceBuildingNumber": "66",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK131",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK132",
+      "status": "building_proxy",
+      "latitude": 37.45392994261068,
+      "longitude": 126.95416056175085,
+      "sourceBuildingId": "osm:439704949",
+      "sourceBuildingNumber": "48",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK133",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK134",
+      "status": "building_proxy",
+      "latitude": 37.46222254144859,
+      "longitude": 126.95409492542723,
+      "sourceBuildingId": "osm:297047483",
+      "sourceBuildingNumber": "82",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK135",
+      "status": "building_proxy",
+      "latitude": 37.46222254144859,
+      "longitude": 126.95409492542723,
+      "sourceBuildingId": "osm:297047483",
+      "sourceBuildingNumber": "82",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK136",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK137",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK138",
+      "status": "building_proxy",
+      "latitude": 37.46621660800144,
+      "longitude": 126.954853655714,
+      "sourceBuildingId": "osm:430291671",
+      "sourceBuildingNumber": "68",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK139",
+      "status": "building_proxy",
+      "latitude": 37.46645965280577,
+      "longitude": 126.95388921642474,
+      "sourceBuildingId": "osm:439687815",
+      "sourceBuildingNumber": "137-2",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK140",
+      "status": "building_proxy",
+      "latitude": 37.46671847075397,
+      "longitude": 126.95325943231384,
+      "sourceBuildingId": "osm:430291669",
+      "sourceBuildingNumber": "137",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK141",
+      "status": "building_proxy",
+      "latitude": 37.467538719661555,
+      "longitude": 126.95222972175178,
+      "sourceBuildingId": "osm:386891006",
+      "sourceBuildingNumber": "71",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK142",
+      "status": "building_proxy",
+      "latitude": 37.467538719661555,
+      "longitude": 126.95222972175178,
+      "sourceBuildingId": "osm:386891006",
+      "sourceBuildingNumber": "71",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK143",
+      "status": "building_proxy",
+      "latitude": 37.4665263,
+      "longitude": 126.9526805314396,
+      "sourceBuildingId": "osm:456356713",
+      "sourceBuildingNumber": "71-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK144",
+      "status": "building_proxy",
+      "latitude": 37.468222012728845,
+      "longitude": 126.95160722848038,
+      "sourceBuildingId": "osm:439687811",
+      "sourceBuildingNumber": "71-2",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK145",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK146",
+      "status": "building_proxy",
+      "latitude": 37.46701437792084,
+      "longitude": 126.95034116818267,
+      "sourceBuildingId": "osm:386891016",
+      "sourceBuildingNumber": "150",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK147",
+      "status": "building_proxy",
+      "latitude": 37.466551797036054,
+      "longitude": 126.95120520269641,
+      "sourceBuildingId": "osm:439687809",
+      "sourceBuildingNumber": "152-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK148",
+      "status": "building_proxy",
+      "latitude": 37.466551797036054,
+      "longitude": 126.95120520269641,
+      "sourceBuildingId": "osm:439687809",
+      "sourceBuildingNumber": "152-1",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK149",
+      "status": "building_proxy",
+      "latitude": 37.46625865,
+      "longitude": 126.95132960000001,
+      "sourceBuildingId": "osm:439687810",
+      "sourceBuildingNumber": "152",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK150",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK151",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK152",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK153",
+      "status": "building_proxy",
+      "latitude": 37.4639368,
+      "longitude": 126.95901285326957,
+      "sourceBuildingId": "osm:482425587",
+      "sourceBuildingNumber": "920",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK154",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK155",
+      "status": "unassigned",
+      "latitude": null,
+      "longitude": null,
+      "sourceBuildingId": null,
+      "sourceBuildingNumber": null,
+      "note": "지도에서 대표 위치를 지정해야 합니다."
+    },
+    {
+      "zoneId": "PK156",
+      "status": "building_proxy",
+      "latitude": 37.46191465,
+      "longitude": 126.95782090244771,
+      "sourceBuildingId": "osm:482220682",
+      "sourceBuildingNumber": "901",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK157",
+      "status": "building_proxy",
+      "latitude": 37.46191465,
+      "longitude": 126.95782090244771,
+      "sourceBuildingId": "osm:482220682",
+      "sourceBuildingNumber": "901",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    },
+    {
+      "zoneId": "PK158",
+      "status": "building_proxy",
+      "latitude": 37.464239,
+      "longitude": 126.95897927209765,
+      "sourceBuildingId": "osm:482425586",
+      "sourceBuildingNumber": "926",
+      "note": "건물 대표 좌표를 임시 사용. 실제 주차 구역 위치 미확인."
+    }
+  ]
+}

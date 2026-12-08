@@ -69,3 +69,13 @@ JavaScript 키는 브라우저에 전달되는 웹 플랫폼 키입니다. REST 
 공식 문서: https://apis.map.kakao.com/web/guide/ 및 https://apis.map.kakao.com/web/documentation/
 
 검증: `node --test core.test.mjs destination.test.mjs kakao-map.test.mjs`. SDK 로딩과 마커 동작은 모의 SDK로 검사하며 실제 키/도메인 인증과 지도 타일 표시는 사용자 브라우저에서 확인합니다.
+
+## 주차 구역 대표 위치 편집
+
+주차 구역 158개 중 건물 번호가 단일하고 확보한 건물 정보가 유일한 111개 구역에 건물 대표 좌표를 임시 연결했습니다. 표시는 항상 건물 기준 임시 위치이며 실제 주차 구역이나 출입구 위치로 확정하지 않습니다. 도로 구간, 복수 건물, 중복/미확보 번호 등 47개는 위치 미지정입니다. 기존 parking.json의 lat/lng는 임의로 채우지 않았습니다.
+
+구역 상세를 열고 카카오맵에서 대표 지점을 클릭한 뒤 위치 저장을 누르면 이 브라우저에 저장됩니다. 클릭만 하고 저장하지 않은 점은 내보내기에 포함하지 않습니다. 원래 위치로 버튼은 해당 구역의 브라우저 수정을 지우고 임시 위치 또는 미지정 상태로 되돌립니다. 실제 주차 허용 여부나 현장 검증을 완료했다는 뜻은 아닙니다.
+
+위치 파일 내보내기는 모든 구역과 building_proxy/user_placed/unassigned 상태를 포함한 snu_parking_positions.json을 내려받습니다. 이 파일을 대화에 첨부하면 공통 데이터에 반영할 수 있습니다. 브라우저 저장만으로 GitHub나 다른 브라우저에 동기화되지는 않습니다.
+
+기초 위치 재생성: node build-parking-positions.mjs. 위치 편집 테스트: node --test parking-location.test.mjs. 목적지 지도와 편집 지도는 kakao-runtime.js의 SDK 로더를 공유합니다. 보행 경로 또는 주차 추천 기능은 아직 연결하지 않았습니다.
