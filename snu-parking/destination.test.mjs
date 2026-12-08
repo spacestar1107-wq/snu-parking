@@ -23,11 +23,11 @@ test('교수아파트 별칭과 919의 분동을 보존하고 미확인 번호�
   assert.equal(items.some(r=>r.buildingNumber==='919'),false);assert.equal(items.some(r=>r.buildingNumber==='500'),false);
   assert.equal(items.filter(r=>r.buildingNumber==='950').length,2);
 });
-test('지도 URL은 경도/위도 bbox와 위도/경도 marker를 구분한다',()=>{
-  const r=items.find(r=>r.buildingNumber==='101');const links=destinationMapLinks(r);const embed=new URL(links.embed);
-  assert.equal(embed.origin,'https://www.openstreetmap.org');assert.equal(embed.searchParams.get('marker'),`${r.latitude},${r.longitude}`);
-  const bbox=embed.searchParams.get('bbox').split(',').map(Number);assert(bbox[0]<r.longitude&&r.longitude<bbox[2]);assert(bbox[1]<r.latitude&&r.latitude<bbox[3]);
-  assert.equal(new URL(links.full).searchParams.get('mlat'),String(r.latitude));
+test('카카오맵 바로가기는 이름을 인코딩하고 위도/경도를 올바르게 전달한다',()=>{
+  const r=items.find(r=>r.buildingNumber==='101');const links=destinationMapLinks(r);
+  assert.equal(new URL(links.full).origin,'https://map.kakao.com');
+  assert.equal(links.full,`https://map.kakao.com/link/map/${encodeURIComponent(r.name)},${r.latitude},${r.longitude}`);
+  assert(destinationMapLinks({...r,name:'A/B & C'}).full.includes('A%2FB%20%26%20C'));
   assert.throws(()=>destinationMapLinks({latitude:null,longitude:r.longitude}));
   assert.match(destinationLabel(r),/101동/);
 });

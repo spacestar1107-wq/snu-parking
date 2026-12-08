@@ -48,7 +48,7 @@ GitHub Pages 같은 정적 호스팅에서 실행할 수 있습니다. 비공개
 
 ## 목적지 선택 기능
 
-건물 번호와 이름으로 확보한 목적지 223개 지점을 검색하고 선택한 지점의 대표 위치를 OSM 내장 지도에서 확인합니다. 주차 구역의 좌표와 목적지 좌표는 구분합니다. 목적지를 선택해도 아직 주차 추천이나 길찾기를 계산하지 않습니다. 지도는 외부 네트워크 연결이 필요하며 표시되지 않으면 제공된 새 탭 링크를 사용할 수 있습니다.
+건물 번호와 이름으로 확보한 목적지 223개 지점을 검색하고 선택한 지점의 대표 위치를 카카오맵에서 확인합니다. 주차 구역의 좌표와 목적지 좌표는 구분합니다. 목적지를 선택해도 아직 주차 추천이나 길찾기를 계산하지 않습니다. 지도는 외부 네트워크 연결이 필요하며 표시되지 않으면 제공된 새 탭 링크를 사용할 수 있습니다.
 
 `data/destinations.json`은 최초 상세조회 168개, 이전 검색에서만 확보된 추가 장소 24개, 추가 번호 검색 27개, 919A~D 4개를 ID로 구분해 통합한 자료입니다. 독립 건물 223개 또는 캠퍼스 전체 목록이라고 해석하지 않습니다. 통로와 운동장 등도 포함됩니다.
 
@@ -57,3 +57,15 @@ GitHub Pages 같은 정적 호스팅에서 실행할 수 있습니다. 비공개
 출처: 사용자 제공 More Adore Campus Map 공개 API 응답. OSM 원본: © OpenStreetMap contributors, ODbL. 비교 기준 공식 지도: https://www.snu.ac.kr/webdata/uploads/kor/file/2020/02/Gwanak_Campusmap_kor.pdf
 
 검증: `node --test core.test.mjs destination.test.mjs`. 외부 지도 자체의 실제 표시 상태는 사용자 브라우저와 네트워크 환경에서 확인해야 합니다.
+
+## 카카오맵 설정
+
+`map-config.js`의 `kakaoJavaScriptKey`에 지도 Web SDK용 JavaScript 키를 설정합니다. 지도 SDK는 `autoload=false`로 한 번 로드하고 목적지 선택 시 기존 지도와 마커를 재사용합니다. 지도 바로가기도 카카오맵으로 연결합니다.
+
+Kakao Developers 앱의 카카오맵 사용 설정을 ON으로 두고 JavaScript 키의 허용 도메인에 `http://localhost:8000`을 등록합니다. 배포할 때는 실제 배포 도메인도 등록해야 합니다. `127.0.0.1`로 접속하려면 그 주소도 별도 등록해야 하므로 현재는 `localhost`로 접속합니다.
+
+JavaScript 키는 브라우저에 전달되는 웹 플랫폼 키입니다. REST API 키, Admin 키, 클라이언트 시크릿을 이 파일에 넣지 않습니다. 지도 표시와 별개로 목적지 데이터의 출처 정보는 유지합니다.
+
+공식 문서: https://apis.map.kakao.com/web/guide/ 및 https://apis.map.kakao.com/web/documentation/
+
+검증: `node --test core.test.mjs destination.test.mjs kakao-map.test.mjs`. SDK 로딩과 마커 동작은 모의 SDK로 검사하며 실제 키/도메인 인증과 지도 타일 표시는 사용자 브라우저에서 확인합니다.

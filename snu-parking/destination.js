@@ -1,9 +1,16 @@
 import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs';
+import {createKakaoSDKLoader,createKakaoMapView} from './kakao-map.mjs';
+import {kakaoJavaScriptKey} from './map-config.js';
 const $=id=>document.getElementById(id);
 let items=[];
+let selectionRevision=0;
+const mapView=createKakaoMapView($('destinationMap'),{loadSDK:createKakaoSDKLoader({appKey:kakaoJavaScriptKey})});
+window.addEventListener('resize',()=>mapView.resize());
 function clearSelection(){
+  selectionRevision++;mapView.clear();
   $('destinationSelect').value='';$('destinationDetail').hidden=true;
-  $('destinationMap').removeAttribute('src');$('destinationMap').title='선택한 목적지 지도';
+  $('destinationMapStatus').textContent='';$('destinationMapStatus').hidden=true;
+  $('destinationMap').setAttribute('aria-label','선택한 목적지 지도');
   $('destinationMapLink').removeAttribute('href');
 }
 function populate(){
@@ -16,14 +23,24 @@ function populate(){
   clearSelection();
 }
 $('destinationSearch').addEventListener('input',populate);
-$('destinationSelect').addEventListener('change',()=>{
+$('destinationSelect').addEventListener('change',async()=>{
   const item=items.find(r=>r.id===$('destinationSelect').value);
   if(!item){clearSelection();return;}
+  const revision=++selectionRevision;
   const links=destinationMapLinks(item);
   $('destinationName').textContent=`${item.buildingNumber?item.buildingNumber+'동 · ':''}${item.name}`;
   $('destinationCoordinate').textContent=`위도 ${item.latitude.toFixed(6)} / 경도 ${item.longitude.toFixed(6)}`;
-  $('destinationMap').src=links.embed;$('destinationMap').title=item.name+' 대표 위치 지도';
+  $('destinationMap').setAttribute('aria-label',item.name+' 대표 위치 카카오맵');
   $('destinationMapLink').href=links.full;$('destinationDetail').hidden=false;
+  $('destinationMapStatus').hidden=false;$('destinationMapStatus').textContent='카카오 지도를 불러오는 중…';
+  try{
+    const shown=await mapView.show(item);
+    if(revision!==selectionRevision||!shown)return;
+    $('destinationMapStatus').textContent='';$('destinationMapStatus').hidden=true;
+  }catch(error){
+    if(revision!==selectionRevision)return;
+    $('destinationMapStatus').textContent=error.message+' 아래 링크로 위치를 확인할 수 있어요.';
+  }
 });
 try{
   const response=await fetch('./data/destinations.json');if(!response.ok)throw new Error('데이터 불러오기 실패');
