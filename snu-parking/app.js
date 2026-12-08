@@ -1,8 +1,9 @@
-import {filterZones,simulatedVacancy,validVacancy} from './core.mjs';
-import {createParkingLocationEditor} from './parking-location.js';
-import {parkingPositionLabel} from './parking-location-core.mjs';
-import {publishParkingMapRows} from './parking-map-state.mjs';
+import {filterZones,simulatedVacancy,validVacancy} from './core.mjs?v=20261209-map2';
+import {createParkingLocationEditor} from './parking-location.js?v=20261209-map2';
+import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-map2';
+import {publishParkingMapRows} from './parking-map-state.mjs?v=20261209-map2';
 const $ = id => document.getElementById(id);
+$('appVersion').textContent='실행 버전: 20261209-map2';
 const labels={general:'일반',accessible:'장애인',compact:'경차 / 하이브리드',charging:'전기차 충전'};
 const storageKey='snu-parking-simulation-v1';
 let rows=[],active=null,sim={};
@@ -29,4 +30,4 @@ $('save').onclick=()=>{const type=$('simType').value,raw=$('free').value,n=Numbe
 $('clearSim').onclick=()=>{delete sim[active.id];const ok=persist();updateSim();if(ok)$('saved').textContent='이 구역의 모의 설정을 삭제했어요.';render();};
 for(const id of ['search','category','group','type','hideZero','onlyMissingPositions'])$(id).addEventListener(id==='search'?'input':'change',render);
 $('reset').onclick=()=>{$('search').value='';$('category').value='';$('group').value='';$('type').value='capacity';$('hideZero').checked=true;$('onlyMissingPositions').checked=false;render();};
-try{const response=await fetch('./data/parking.json');if(!response.ok)throw new Error('HTTP '+response.status);rows=await response.json();$('zones').textContent=number(rows.length);$('capacity').textContent=number(rows.reduce((s,r)=>s+r.capacity,0));$('general').textContent=number(rows.reduce((s,r)=>s+r.general,0));positionEditor.updateSummary();for(const group of [...new Set(rows.map(r=>r.group))]){const o=el('option',group);o.value=group;$('group').append(o);}render();}catch{$('count').textContent='자료를 불러오지 못했어요.';$('error').hidden=false;$('error').textContent='데이터 파일을 확인하고 웹서버로 실행해 주세요. 실행 방법은 README에 있습니다.';}
+try{const response=await fetch('./data/parking.json',{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);rows=await response.json();$('zones').textContent=number(rows.length);$('capacity').textContent=number(rows.reduce((s,r)=>s+r.capacity,0));$('general').textContent=number(rows.reduce((s,r)=>s+r.general,0));positionEditor.updateSummary();for(const group of [...new Set(rows.map(r=>r.group))]){const o=el('option',group);o.value=group;$('group').append(o);}render();}catch{$('count').textContent='자료를 불러오지 못했어요.';$('error').hidden=false;$('error').textContent='데이터 파일을 확인하고 웹서버로 실행해 주세요. 실행 방법은 README에 있습니다.';}

@@ -1,9 +1,9 @@
-import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs';
-import {createKakaoMapView} from './kakao-map.mjs';
-import {loadKakaoSDK} from './kakao-runtime.js';
-import {subscribeParkingMapRows} from './parking-map-state.mjs';
-import {parkingGroupsForMap} from './parking-map-core.mjs';
-import {parkingPositionLabel} from './parking-location-core.mjs';
+import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs?v=20261209-map2';
+import {createKakaoMapView} from './kakao-map.mjs?v=20261209-map2';
+import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-map2';
+import {subscribeParkingMapRows} from './parking-map-state.mjs?v=20261209-map2';
+import {parkingGroupsForMap} from './parking-map-core.mjs?v=20261209-map2';
+import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-map2';
 const $=id=>document.getElementById(id);
 let items=[];
 let selectionRevision=0;
@@ -66,7 +66,7 @@ $('destinationSelect').addEventListener('change',async()=>{
   }
 });
 try{
-  const response=await fetch('./data/destinations.json');if(!response.ok)throw new Error('데이터 불러오기 실패');
+  const response=await fetch('./data/destinations.json',{cache:'no-store'});if(!response.ok)throw new Error('데이터 불러오기 실패');
   const data=await response.json();items=data.items;
   $('destinationCoverage').textContent=`등록 목적지 ${data.count}개 · 일부 건물 미확인`;
   $('destinationSearch').disabled=false;populate();

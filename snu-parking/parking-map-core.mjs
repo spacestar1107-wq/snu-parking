@@ -1,4 +1,4 @@
-import {validParkingPoint} from './parking-location-core.mjs';
+import {validParkingPoint} from './parking-location-core.mjs?v=20261209-map2';
 function distance(a,b){
   const rad=Math.PI/180;
   const x=(a.longitude-b.longitude)*rad*Math.cos((a.latitude+b.latitude)*rad/2);

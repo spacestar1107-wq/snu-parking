@@ -1,4 +1,4 @@
-import {createKakaoSDKLoader} from './kakao-map.mjs';
-import {kakaoJavaScriptKey} from './map-config.js';
+import {createKakaoSDKLoader} from './kakao-map.mjs?v=20261209-map2';
+import {kakaoJavaScriptKey} from './map-config.js?v=20261209-map2';
 // 목적지 지도와 주차 위치 편집기가 SDK 요청 하나를 공유합니다.
 export const loadKakaoSDK=createKakaoSDKLoader({appKey:kakaoJavaScriptKey});

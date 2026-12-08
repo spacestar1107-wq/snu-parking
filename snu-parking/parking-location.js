@@ -1,5 +1,5 @@
-import {loadKakaoSDK} from './kakao-runtime.js';
-import {validParkingPoint,effectiveParkingPosition,parkingPositionLabel,createParkingExport} from './parking-location-core.mjs';
+import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-map2';
+import {validParkingPoint,effectiveParkingPosition,parkingPositionLabel,createParkingExport} from './parking-location-core.mjs?v=20261209-map2';
 const $=id=>document.getElementById(id);
 const storageKey='snu-parking-positions-v1';
 const campus={latitude:37.459035,longitude:126.954246};
@@ -16,7 +16,7 @@ export function createParkingLocationEditor({getZones,onChange,storage=globalThi
     const all=getZones().map(z=>get(z.id));
     $('parkingLocationCount').textContent=`${all.filter(validParkingPoint).length}/${all.length} 구역`;
   }
-  const ready=fetch('./data/parking-positions.json').then(async response=>{
+  const ready=fetch('./data/parking-positions.json',{cache:'no-store'}).then(async response=>{
     if(!response.ok)throw new Error('위치 데이터 불러오기 실패');
     const data=await response.json();if(!Array.isArray(data.items))throw new Error('위치 데이터 형식 오류');
     base=Object.fromEntries(data.items.map(p=>[p.zoneId,p]));baseAvailable=true;onChange();return true;
