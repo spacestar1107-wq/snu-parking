@@ -1,4 +1,5 @@
-import {validParkingPoint} from './parking-location-core.mjs?v=20261209-walk1';
+import {buildMoreadoreGraph} from './moreadore-graph.mjs?v=20261209-more1';
+import {validParkingPoint} from './parking-location-core.mjs?v=20261209-more1';
 
 const allowed=new Set(['footway','path','steps','pedestrian','living_street','residential','service','unclassified','tertiary','tertiary_link','secondary','secondary_link','primary','primary_link','track','road','cycleway']);
 const denied=new Set(['no','private','customers','delivery','agricultural','forestry']);
@@ -7,6 +8,7 @@ const rad=Math.PI/180;
 export function meters(a,b){const x=(a.longitude-b.longitude)*rad*Math.cos((a.latitude+b.latitude)*rad/2),y=(a.latitude-b.latitude)*rad;return Math.hypot(x,y)*6371000;}
 function permitted(tags={}){if(tags['foot:conditional']||tags['access:conditional'])return false;if(tags.foot)return yes.has(tags.foot);return !denied.has(tags.access);}
 export function buildWalkingGraph(osm,{avoidSteps=false}={}){
+  if(osm?.schema==='snu-moreadore-graph-v1')return buildMoreadoreGraph(osm,{avoidSteps});
   if(!Array.isArray(osm?.elements))throw new Error('OSM JSON 원본 자료가 필요해요.');
   const nodes=new Map(),segments=[],reverse=new Map(),ids=new Set();
   for(const item of osm.elements)if(item.type==='node'&&Number.isSafeInteger(item.id)&&validParkingPoint({latitude:item.lat,longitude:item.lon}))nodes.set(item.id,{id:item.id,latitude:item.lat,longitude:item.lon,tags:item.tags||{}});

@@ -1,5 +1,5 @@
-import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-walk1';
-import {validParkingPoint} from './parking-location-core.mjs?v=20261209-walk1';
+import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-more1';
+import {validParkingPoint} from './parking-location-core.mjs?v=20261209-more1';
 export function createOriginPicker({onChange,documentObject=globalThis.document,navigatorObject=globalThis.navigator}) {
   const $=id=>documentObject.getElementById(id);
   let point,map,marker,maps,request=0;

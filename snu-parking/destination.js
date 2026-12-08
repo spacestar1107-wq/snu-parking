@@ -1,9 +1,9 @@
-import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs?v=20261209-walk1';
-import {createKakaoMapView} from './kakao-map.mjs?v=20261209-walk1';
-import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-walk1';
-import {subscribeParkingMapRows} from './parking-map-state.mjs?v=20261209-walk1';
-import {parkingGroupsForMap} from './parking-map-core.mjs?v=20261209-walk1';
-import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-walk1';
+import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs?v=20261209-more1';
+import {createKakaoMapView} from './kakao-map.mjs?v=20261209-more1';
+import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-more1';
+import {subscribeParkingMapRows} from './parking-map-state.mjs?v=20261209-more1';
+import {parkingGroupsForMap} from './parking-map-core.mjs?v=20261209-more1';
+import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-more1';
 const $=id=>document.getElementById(id);
 let items=[];
 let selectionRevision=0;
@@ -35,6 +35,10 @@ window.addEventListener('parking-candidates',event=>{
 window.addEventListener('walking-route-selected',event=>{
   mapView.setWalkingRoute(event.detail?.route??null);
   $('walkingRouteLegend').hidden=!event.detail;
+  const isMoreadore=event.detail?.sourceKind==='moreadore';
+  $('routeSourceCredit').textContent=isMoreadore?'연결망 자료: More Adore Campus Map · 속성 미확인':'경로 자료 © OpenStreetMap contributors · ODbL';
+  $('routeSourceCredit').href=isMoreadore?'https://map.moreadorecampus.com/':'https://www.openstreetmap.org/copyright';
+  $('routeNetworkLabel').textContent=isMoreadore?'제공 그래프 연결 경로 · 통행·계단 속성 미확인':'보행로 자료에 따른 경로';
   $('walkingRouteTitle').textContent=event.detail?event.detail.name+' → '+$('destinationName').textContent:'';
 });
 window.addEventListener('resize',()=>mapView.resize());

@@ -1,0 +1,209 @@
+{
+  "source": "More Adore Campus Map",
+  "assetVersion": "2026-06-30-snu-gwanak-graph-bin-v3",
+  "zipSHA256": "4fd66441edeab74b27457873f9289866f87ea28f86dfc5cd67e48db34993f3e0",
+  "checksumMatchesBootstrap": true,
+  "format": "RGRF little-endian v1",
+  "nodeCount": 9189,
+  "directedRecordCount": 19284,
+  "undirectedGeometryCount": 9599,
+  "zeroLengthRecordsSkipped": 2,
+  "weakComponentSizes": [
+    8996,
+    10,
+    9,
+    9,
+    7,
+    7,
+    7,
+    6,
+    5,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "attributeCodeCounts": {
+    "512": 1518,
+    "513": 14186,
+    "514": 2692,
+    "515": 408,
+    "516": 36,
+    "1024": 190,
+    "1536": 230,
+    "1537": 10,
+    "1538": 8,
+    "1539": 6
+  },
+  "attributeSemanticsVerified": false,
+  "redistributionLicenseVerified": false,
+  "connectionMethod": "Nearest edge within 60m; connectors are straight estimates, not verified access paths.",
+  "parkingPositiveCapacityCount": 143,
+  "parkingSnappableCount": 143,
+  "destinationCount": 223,
+  "destinationSnappableCount": 218,
+  "sampleDestinations": [
+    {
+      "buildingNumber": "2",
+      "name": "인문관2",
+      "routableParkingCount": 117,
+      "closestThreeByExperimentalGraph": [
+        {
+          "id": "PK097",
+          "name": "2동(인문관)",
+          "estimatedMeters": 25,
+          "connectorMeters": 25
+        },
+        {
+          "id": "PK041",
+          "name": "60동(대학본부)",
+          "estimatedMeters": 200,
+          "connectorMeters": 24
+        },
+        {
+          "id": "PK042",
+          "name": "60동(대학본부) 앞 잔디밭 주변",
+          "estimatedMeters": 200,
+          "connectorMeters": 24
+        }
+      ]
+    },
+    {
+      "buildingNumber": "101",
+      "name": "아시아연구소",
+      "routableParkingCount": 3,
+      "closestThreeByExperimentalGraph": [
+        {
+          "id": "PK002",
+          "name": "101동(아시아연구소)지하1층",
+          "estimatedMeters": 36,
+          "connectorMeters": 36
+        },
+        {
+          "id": "PK003",
+          "name": "101동(아시아연구소)지하2층",
+          "estimatedMeters": 36,
+          "connectorMeters": 36
+        },
+        {
+          "id": "PK004",
+          "name": "67동(두레문예관) 앞",
+          "estimatedMeters": 75,
+          "connectorMeters": 49
+        }
+      ]
+    },
+    {
+      "buildingNumber": "200",
+      "name": "농업생명과학대학",
+      "routableParkingCount": 2,
+      "closestThreeByExperimentalGraph": [
+        {
+          "id": "PK036",
+          "name": "200동(농생대) 지하1층",
+          "estimatedMeters": 64,
+          "connectorMeters": 64
+        },
+        {
+          "id": "PK037",
+          "name": "200동(농생대) 지하2층",
+          "estimatedMeters": 64,
+          "connectorMeters": 64
+        }
+      ]
+    },
+    {
+      "buildingNumber": "301",
+      "name": "제1공학관",
+      "routableParkingCount": 117,
+      "closestThreeByExperimentalGraph": [
+        {
+          "id": "PK085",
+          "name": "301동(공대) 지하1층",
+          "estimatedMeters": 57,
+          "connectorMeters": 57
+        },
+        {
+          "id": "PK086",
+          "name": "301동(공대) 지하2층",
+          "estimatedMeters": 57,
+          "connectorMeters": 57
+        },
+        {
+          "id": "PK096",
+          "name": "300동(유회진 학술관 내)",
+          "estimatedMeters": 211,
+          "connectorMeters": 46
+        }
+      ]
+    },
+    {
+      "buildingNumber": "302",
+      "name": "제2공학관",
+      "routableParkingCount": 117,
+      "closestThreeByExperimentalGraph": [
+        {
+          "id": "PK090",
+          "name": "302동(공대) 건물 지상",
+          "estimatedMeters": 24,
+          "connectorMeters": 24
+        },
+        {
+          "id": "PK085",
+          "name": "301동(공대) 지하1층",
+          "estimatedMeters": 226,
+          "connectorMeters": 40
+        },
+        {
+          "id": "PK086",
+          "name": "301동(공대) 지하2층",
+          "estimatedMeters": 226,
+          "connectorMeters": 40
+        }
+      ]
+    }
+  ]
+}

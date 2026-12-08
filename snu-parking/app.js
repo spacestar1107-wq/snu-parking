@@ -1,9 +1,9 @@
-import {filterZones,simulatedVacancy,validVacancy} from './core.mjs?v=20261209-walk1';
-import {createParkingLocationEditor} from './parking-location.js?v=20261209-walk1';
-import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-walk1';
-import {publishParkingMapRows,publishPlannerRows} from './parking-map-state.mjs?v=20261209-walk1';
+import {filterZones,simulatedVacancy,validVacancy} from './core.mjs?v=20261209-more1';
+import {createParkingLocationEditor} from './parking-location.js?v=20261209-more1';
+import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-more1';
+import {publishParkingMapRows,publishPlannerRows} from './parking-map-state.mjs?v=20261209-more1';
 const $ = id => document.getElementById(id);
-$('appVersion').textContent='실행 버전: 20261209-walk1';
+$('appVersion').textContent='실행 버전: 20261209-more1';
 const labels={general:'일반',accessible:'장애인',compact:'경차 / 하이브리드',charging:'전기차 충전'};
 const storageKey='snu-parking-simulation-v1';
 let rows=[],active=null,sim={};

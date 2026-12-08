@@ -22,8 +22,8 @@ test('입력 → 후보 표시 → GPS 출발지 → 자동차·도보 링크 �
   let gpsSuccess;
   Object.defineProperty(globalThis,'navigator',{configurable:true,value:{geolocation:{getCurrentPosition:success=>gpsSuccess=success}}});
   get('vehicleFuel').value='ordinary';
-  await import('./trip.js?v=20261209-walk1');
-  const {publishPlannerRows}=await import('./parking-map-state.mjs?v=20261209-walk1');
+  await import('./trip.js?v=20261209-more1');
+  const {publishPlannerRows}=await import('./parking-map-state.mjs?v=20261209-more1');
   const rows=JSON.parse(await readFile(new URL('./data/parking.json',import.meta.url),'utf8'));
   const data=JSON.parse(await readFile(new URL('./data/parking-positions.json',import.meta.url),'utf8'));
   const positions=new Map(data.items.map(p=>[p.zoneId,p]));
@@ -56,7 +56,15 @@ test('입력 → 후보 표시 → GPS 출발지 → 자동차·도보 링크 �
   let selectedRoute=null;window.addEventListener('walking-route-selected',event=>selectedRoute=event.detail);
   const preview=get('tripCards').children[0].children.at(-1).children.find(e=>e.textContent==='앱 지도에서 보행 경로 보기');
   assert(preview);preview.onclick();assert(selectedRoute.route.networkPath.length>=2);
-  assert.deepEqual(storedKeys,['snu-walking-osm-v1']);
+  assert.deepEqual(storedKeys,['snu-walking-data-v2']);
+  get('avoidSteps').checked=true;
+  const external={schema:'snu-moreadore-graph-v1',nodes:[[1,start.longitude,start.latitude],[2,destination.longitude,destination.latitude]],edges:[[1,1,2,100,515,1.2],[2,2,1,100,515,1.2]]};
+  await get('walkingFile').onchange({target:{files:[{name:'decoded.json',size:400,text:async()=>JSON.stringify(external)}],value:'decoded.json'}});
+  assert.equal(get('avoidSteps').disabled,true);assert.equal(get('avoidSteps').checked,false);
+  assert.match(get('walkingMethodNote').textContent,/실험/);assert.match(get('walkingSourceCredit').textContent,/More Adore/);
+  assert(shown.length>0);
+  const externalPreview=get('tripCards').children[0].children.at(-1).children.find(e=>e.textContent==='앱 지도에서 연결 경로 보기');
+  assert(externalPreview);externalPreview.onclick();assert.equal(selectedRoute.sourceKind,'moreadore');
   window.dispatchEvent(new CustomEvent('destination-selected',{detail:null}));
   assert.match(get('tripStatus').textContent,/목적지 건물/);
 });

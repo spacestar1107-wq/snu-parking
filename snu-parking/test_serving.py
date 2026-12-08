@@ -8,7 +8,7 @@ import serve
 from urllib.request import Request, urlopen
 from serve import ROOT, make_server
 
-VERSION = '20261209-walk1'
+VERSION = '20261209-more1'
 
 
 class ServingTests(unittest.TestCase):
