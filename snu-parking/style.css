@@ -36,3 +36,8 @@ dialog{border:1px solid var(--border);border-radius:20px;width:calc(100% - 32px)
 @media(max-width:1000px) and (min-width:721px){.vehicle-layout{grid-template-columns:minmax(0,1fr) 140px;gap:16px}.vehicle-art{width:140px}.vehicle-layout .vehicle-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:18px}}
 @media(max-width:720px){.brand-logo{width:44px;height:46px}.vehicle-layout{grid-template-columns:1fr;gap:8px}.vehicle-layout .vehicle-grid{grid-template-columns:1fr;gap:10px}.vehicle-art{width:104px;justify-self:end;margin-top:4px}.arrival-grid>.journey-origin select{margin-top:15px}}
 @media(max-width:380px){.brand-logo{width:38px;height:40px}}
+
+/* Rounded section titles keep each step easy to scan. */
+.section-emphasis{display:inline-block;max-width:100%;padding:9px 15px;border:1px solid #c6d5ec;border-radius:12px;background:#eaf1fc;color:var(--blue);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;vertical-align:top}
+.vehicle-grid label[for="vehicleFuel"],.vehicle-grid .field-title{color:var(--blue)}
+@media(max-width:720px){.section-emphasis{padding:8px 12px;border-radius:10px}}
