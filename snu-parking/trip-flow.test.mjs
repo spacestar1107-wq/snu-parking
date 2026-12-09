@@ -22,8 +22,8 @@ test('입력 → 후보 표시 → GPS 출발지 → 자동차·도보 링크 �
   let gpsSuccess;
   Object.defineProperty(globalThis,'navigator',{configurable:true,value:{geolocation:{getCurrentPosition:success=>gpsSuccess=success}}});
   get('vehicleFuel').value='ordinary';
-  await import('./trip.js?v=20261209-more1');
-  const {publishPlannerRows}=await import('./parking-map-state.mjs?v=20261209-more1');
+  await import('./trip.js?v=20261209-share1');
+  const {publishPlannerRows}=await import('./parking-map-state.mjs?v=20261209-share1');
   const rows=JSON.parse(await readFile(new URL('./data/parking.json',import.meta.url),'utf8'));
   const data=JSON.parse(await readFile(new URL('./data/parking-positions.json',import.meta.url),'utf8'));
   const positions=new Map(data.items.map(p=>[p.zoneId,p]));

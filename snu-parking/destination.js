@@ -1,9 +1,9 @@
-import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs?v=20261209-more1';
-import {createKakaoMapView} from './kakao-map.mjs?v=20261209-more1';
-import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-more1';
-import {subscribeParkingMapRows} from './parking-map-state.mjs?v=20261209-more1';
-import {parkingGroupsForMap} from './parking-map-core.mjs?v=20261209-more1';
-import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-more1';
+import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs?v=20261209-share1';
+import {createKakaoMapView} from './kakao-map.mjs?v=20261209-share1';
+import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-share1';
+import {subscribeParkingMapRows} from './parking-map-state.mjs?v=20261209-share1';
+import {parkingGroupsForMap} from './parking-map-core.mjs?v=20261209-share1';
+import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-share1';
 const $=id=>document.getElementById(id);
 let items=[];
 let selectionRevision=0;

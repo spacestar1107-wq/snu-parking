@@ -1,5 +1,5 @@
-import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-more1';
-import {validParkingPoint,effectiveParkingPosition,parkingPositionLabel,createParkingExport} from './parking-location-core.mjs?v=20261209-more1';
+import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-share1';
+import {validParkingPoint,effectiveParkingPosition,parkingPositionLabel,createParkingExport} from './parking-location-core.mjs?v=20261209-share1';
 const $=id=>document.getElementById(id);
 const storageKey='snu-parking-positions-v1';
 const campus={latitude:37.459035,longitude:126.954246};

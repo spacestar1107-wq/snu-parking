@@ -1,9 +1,9 @@
-import {buildWalkingGraph,createWalkingRouter,rankByWalking} from './walking-core.mjs?v=20261209-more1';
-import {createWalkingData} from './walking-data.js?v=20261209-more1';
-import {subscribePlannerRows} from './parking-map-state.mjs?v=20261209-more1';
-import {parkingCandidates,routeLink} from './trip-core.mjs?v=20261209-more1';
-import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-more1';
-import {createOriginPicker} from './origin-picker.js?v=20261209-more1';
+import {buildWalkingGraph,createWalkingRouter,rankByWalking} from './walking-core.mjs?v=20261209-share1';
+import {createWalkingData} from './walking-data.js?v=20261209-share1';
+import {subscribePlannerRows} from './parking-map-state.mjs?v=20261209-share1';
+import {parkingCandidates,routeLink} from './trip-core.mjs?v=20261209-share1';
+import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-share1';
+import {createOriginPicker} from './origin-picker.js?v=20261209-share1';
 const $=id=>document.getElementById(id),labels={general:'일반',compact:'경차·하이브리드',accessible:'장애인 전용',charging:'전기차 충전'};
 let rows=[],destination=null,submitted=false,shown=6,osm=null,walkingGraph=null,graphAvoidSteps=null;
 const origin=createOriginPicker({onChange:()=>{if(submitted)render();}});
