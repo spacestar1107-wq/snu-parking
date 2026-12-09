@@ -1,7 +1,7 @@
-import {publishParkingMapRows,publishPlannerRows} from './parking-map-state.mjs?v=20261209-type1';
-import {effectiveParkingPosition} from './parking-location-core.mjs?v=20261209-type1';
-import {createOccupancyStore,parkingTypes} from './occupancy.mjs?v=20261209-type1';
-import {occupancyEndpoint,occupancyPollIntervalMs} from './parking-config.js?v=20261209-type1';
+import {publishParkingMapRows,publishPlannerRows} from './parking-map-state.mjs?v=20261209-space1';
+import {effectiveParkingPosition} from './parking-location-core.mjs?v=20261209-space1';
+import {createOccupancyStore,parkingTypes} from './occupancy.mjs?v=20261209-space1';
+import {occupancyEndpoint,occupancyPollIntervalMs} from './parking-config.js?v=20261209-space1';
 const $=id=>document.getElementById(id),labels={general:'일반',accessible:'장애인 전용',compact:'경차·하이브리드',charging:'전기차 충전'};
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 let zones=[],positions={},overrides={},occupancy,activeId;
@@ -24,7 +24,7 @@ function render(){
     const card=node('article',undefined,'card'),button=node('button','자세히 보기');button.type='button';button.onclick=()=>openDetail(zone.id);
     card.append(node('h3',zone.name),node('p',counts(zone),'parking-availability'),button);$('cards').append(card);
   }
-  const state=occupancy.meta();$('occupancyStatus').textContent=state.status==='connected'?'주차 현황 갱신: '+new Date(state.updatedAt).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):state.status==='unavailable'?(state.updatedAt?'최근 확인한 주차 현황을 표시하고 있어요.':'현재는 초기 주차 현황을 표시하고 있어요.'):'초기 주차 현황';
+  const state=occupancy.meta();$('occupancyStatus').textContent=state.status==='connected'?'주차 현황 갱신: '+new Date(state.updatedAt).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):state.status==='unavailable'?(state.updatedAt?'최근 확인한 주차 현황을 표시하고 있어요.':'현황을 불러오지 못해 초기값을 표시하고 있어요.'):'현재는 모든 주차면이 비어 있다고 가정한 예시 현황이에요.';
   if($('detail').open)updateDetail();
 }
 $('close').onclick=()=>$('detail').close();$('search').addEventListener('input',render);

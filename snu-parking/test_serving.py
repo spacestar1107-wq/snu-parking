@@ -8,7 +8,7 @@ import serve
 from urllib.request import Request, urlopen
 from serve import ROOT, make_server
 
-VERSION = '20261209-type1'
+VERSION = '20261209-space1'
 
 
 class ServingTests(unittest.TestCase):

@@ -1,5 +1,5 @@
-import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-type1';
-import {gates,gatePlace} from './gate-core.mjs?v=20261209-type1';
+import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-space1';
+import {gates,gatePlace} from './gate-core.mjs?v=20261209-space1';
 export function createOriginPicker({onChange,documentObject=globalThis.document,loadSDK=loadKakaoSDK,timeoutMs=12000}){
   const $=id=>documentObject.getElementById(id),cache=new Map();let point,revision=0,state='loading';
   const selected=()=>gates[$('entrance').value]||gates.front;
