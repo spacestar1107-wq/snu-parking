@@ -1,6 +1,6 @@
-import {readMoreadoreFile} from './moreadore-graph.mjs?v=20261209-clean1';
-import {buildWalkingGraph} from './walking-core.mjs?v=20261209-clean1';
-export function createWalkingData({onChange,onStatus=()=>{},storage=globalThis.localStorage,fetcher=globalThis.fetch,autoLoad=true,bundledUrl='./data/campus-graph.zip?v=20261209-clean1'}){
+import {readMoreadoreFile} from './moreadore-graph.mjs?v=20261209-blue1';
+import {buildWalkingGraph} from './walking-core.mjs?v=20261209-blue1';
+export function createWalkingData({onChange,onStatus=()=>{},storage=globalThis.localStorage,fetcher=globalThis.fetch,autoLoad=true,bundledUrl='./data/campus-graph.zip?v=20261209-blue1'}){
   const key='snu-walking-data-v2';let data,revision=0;
   function accept(next){if(next?.remark)throw new Error('Incomplete map');buildWalkingGraph(next);data=next;onChange(data);onStatus('ready');}
   function remember(next){try{storage.setItem(key,JSON.stringify(next));}catch{}}

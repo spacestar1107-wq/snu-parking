@@ -1,8 +1,8 @@
-import {buildWalkingGraph,createWalkingRouter,rankByWalking} from './walking-core.mjs?v=20261209-clean1';
-import {createWalkingData} from './walking-data.js?v=20261209-clean1';
-import {subscribePlannerRows} from './parking-map-state.mjs?v=20261209-clean1';
-import {parkingCandidates,routeLink,shortestCandidates} from './trip-core.mjs?v=20261209-clean1';
-import {createOriginPicker} from './origin-picker.js?v=20261209-clean1';
+import {buildWalkingGraph,createWalkingRouter,rankByWalking} from './walking-core.mjs?v=20261209-blue1';
+import {createWalkingData} from './walking-data.js?v=20261209-blue1';
+import {subscribePlannerRows} from './parking-map-state.mjs?v=20261209-blue1';
+import {parkingCandidates,routeLink,shortestCandidates} from './trip-core.mjs?v=20261209-blue1';
+import {createOriginPicker} from './origin-picker.js?v=20261209-blue1';
 const $=id=>document.getElementById(id),labels={general:'일반',compact:'경차·하이브리드',accessible:'장애인 전용',charging:'전기차 충전'};
 let rows=[],destination=null,submitted=false,mapData=null,graph=null;
 const origin=createOriginPicker({onChange:()=>{if(submitted)render();}});
@@ -20,7 +20,7 @@ function render(){
   for(const zone of candidates){
     const card=node('article',undefined,'trip-card'),top=node('div',undefined,'trip-card-heading');top.append(node('span','최단','trip-rank'),node('h3',zone.name));
     card.append(top,node('p',`목적지까지 ${mapData?'':'직선 '}약 ${Math.round(zone.walking?.distance??zone.distance)}m`,'trip-distance'));
-    card.append(node('p',`빈자리 ${zone.available}면 · 사용 중 ${zone.used}면`,'parking-availability'));
+    const availability=node('p',undefined,'parking-availability');availability.append(node('span','빈자리'),node('strong',zone.available+'면'),node('span','사용 중 '+zone.used+'면','used-count'));card.append(availability);
     const specs=node('div',undefined,'trip-specs');for(const space of zone.spaces)specs.append(node('span',`${labels[space.type]} 빈자리 ${space.available}면`));card.append(specs);
     const actions=node('div',undefined,'trip-actions'),parking={...zone.position,name:zone.name};
     function route(text,from,to,mode){const a=node('a',text);a.href=routeLink(from,to,mode);a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',zone.name+' '+text+' · 카카오맵 새 창');actions.append(a);}

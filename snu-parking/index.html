@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="20261209-clean1"><title>관악 주차노트</title><link rel="stylesheet" href="style.css?v=20261209-clean1"></head>
-<body><header><a class="brand" href="./"><span class="logo">P</span> 관악 주차노트</a><a href="https://map.snu.ac.kr/web/main.action" target="_blank" rel="noopener">캠퍼스맵</a></header>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="app-version" content="20261209-blue1"><title>서울대학교 주차 노트</title><meta name="theme-color" content="#003380"><link rel="icon" href="https://www.snu.ac.kr/favicon.ico"><link rel="stylesheet" href="style.css?v=20261209-blue1"></head>
+<body><header><a class="brand" href="./"><img class="brand-logo" src="https://identity.snu.ac.kr/webdata/uploads/identity/image/2021/06/page-1-01.png" alt="서울대학교 로고" width="58" height="58" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="brand-fallback" hidden aria-hidden="true">SNU</span><span>서울대학교 주차 노트</span></a><a href="https://map.snu.ac.kr/web/main.action" target="_blank" rel="noopener">캠퍼스맵</a></header>
 <main>
-<section class="intro"><div class="eyebrow">SEOUL NATIONAL UNIVERSITY · GWANAK</div><h1>어디로 가시나요?<br><span>주차부터 도착까지.</span></h1><p>진입문과 목적지를 선택하면 가장 가까운 주차 구역을 안내해요.</p></section>
+<section class="intro"><div class="eyebrow">SEOUL NATIONAL UNIVERSITY · GWANAK</div><h1>주차부터 도착까지.<br><span><strong class="hero-highlight">서울대 주차노트</strong>가 안내해요<span class="hero-emoji">😎</span></span></h1><p>진입문과 목적지를 선택하면 가장 가까운 주차 구역을 안내해요.</p></section>
 <section class="journey-origin" aria-labelledby="originHeading"><h2 id="originHeading">어느 문으로 들어오나요?</h2><label for="entrance">출발 지점</label><select id="entrance"><option value="front">정문 차단기</option><option value="back">후문 차단기 · 낙성대·관악사 방향</option></select><p id="originStatus" role="status">출발 지점을 확인하고 있어요.</p><button id="retryGate" type="button" class="secondary">출입구 위치 다시 확인</button></section>
 <section class="destination-panel" aria-labelledby="destinationHeading"><div class="destination-heading"><h2 id="destinationHeading">어느 건물로 가시나요?</h2></div>
 <div class="destination-controls"><div><label for="destinationSearch">건물 이름 또는 번호</label><input id="destinationSearch" type="search" placeholder="예: 101동, 아시아연구소" disabled></div><div><label for="destinationSelect">목적지 선택</label><select id="destinationSelect" disabled><option value="">불러오는 중…</option></select></div></div><p id="destinationCount" role="status">목적지를 불러오는 중…</p>
@@ -16,5 +16,5 @@
 <details class="data-workspace"><summary>전체 주차 구역 보기</summary><label for="search">주차 구역 검색</label><input id="search" type="search" placeholder="건물 이름 또는 번호"><p id="count" role="status">불러오는 중…</p><div id="error" role="alert" hidden></div><div id="cards" class="cards"></div><p id="empty" hidden>검색 결과가 없어요.</p></details>
 </main>
 <dialog id="detail"><button id="close" class="close" aria-label="닫기">×</button><h2 id="detailTitle"></h2><p id="detailAvailability" class="parking-availability"></p><h3>주차면 현황</h3><div id="breakdown" class="breakdown"></div></dialog>
-<script type="module" src="app.js?v=20261209-clean1"></script><script type="module" src="destination.js?v=20261209-clean1"></script><script type="module" src="trip.js?v=20261209-clean1"></script>
+<script type="module" src="app.js?v=20261209-blue1"></script><script type="module" src="destination.js?v=20261209-blue1"></script><script type="module" src="trip.js?v=20261209-blue1"></script>
 </body></html>
