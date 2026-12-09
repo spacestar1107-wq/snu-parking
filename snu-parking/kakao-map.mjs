@@ -1,6 +1,6 @@
-import {createWalkingRouteLayer} from './walking-layer.mjs?v=20261209-blue1';
-import {destinationMapLinks} from './destination-core.mjs?v=20261209-blue1';
-import {createParkingOverlayLayer} from './parking-overlays.mjs?v=20261209-blue1';
+import {createWalkingRouteLayer} from './walking-layer.mjs?v=20261209-compact1';
+import {destinationMapLinks} from './destination-core.mjs?v=20261209-compact1';
+import {createParkingOverlayLayer} from './parking-overlays.mjs?v=20261209-compact1';
 
 export function createKakaoSDKLoader({appKey,windowObject=globalThis.window,documentObject=globalThis.document,timeoutMs=20000}) {
   let cached;

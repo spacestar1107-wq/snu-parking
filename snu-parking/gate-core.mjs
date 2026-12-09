@@ -1,4 +1,4 @@
-import {validParkingPoint} from './parking-location-core.mjs?v=20261209-blue1';
+import {validParkingPoint} from './parking-location-core.mjs?v=20261209-compact1';
 export const gates={
   front:{id:'front',name:'정문',label:'정문 차단기',queries:['서울대학교 정문 주차정산소','서울대학교 정문']},
   back:{id:'back',name:'후문',label:'후문 차단기 (낙성대·관악사 방향)',queries:['서울대학교 후문 주차정산소','서울대학교 후문']}

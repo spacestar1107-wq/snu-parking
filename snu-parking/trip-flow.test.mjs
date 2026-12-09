@@ -8,9 +8,9 @@ test('고정 진입문·최단 추천을 유지하며 점유가 바뀌면 빈자
   globalThis.document={getElementById:get,createElement:tag=>new Element(tag)};globalThis.window=new EventTarget();globalThis.localStorage={getItem:()=>null,setItem(){}};
   let deliverMap;const pending=new Promise(r=>deliverMap=r);globalThis.fetch=()=>pending;
   window.kakao={maps:{load:callback=>callback(),Map:class{},LatLng:class{},Marker:class{},services:{Status:{OK:'OK'},Places:class{keywordSearch(query,callback){const back=query.includes('후문');callback([{id:back?'b':'f',place_name:'서울대학교 '+(back?'후문':'정문'),y:back?'37.465':'37.466',x:back?'126.96':'126.948'}],'OK');}}}}};
-  get('entrance').value='front';get('vehicleFuel').value='ordinary';await import('./trip.js?v=20261209-blue1');await new Promise(setImmediate);
-  const {publishPlannerRows}=await import('./parking-map-state.mjs?v=20261209-blue1');
-  const {createOccupancyStore}=await import('./occupancy.mjs?v=20261209-blue1');
+  get('entrance').value='front';get('vehicleFuel').value='ordinary';await import('./trip.js?v=20261209-compact1');await new Promise(setImmediate);
+  const {publishPlannerRows}=await import('./parking-map-state.mjs?v=20261209-compact1');
+  const {createOccupancyStore}=await import('./occupancy.mjs?v=20261209-compact1');
   const zones=JSON.parse(await readFile(new URL('./data/parking.json',import.meta.url),'utf8')),positions=JSON.parse(await readFile(new URL('./data/parking-positions.json',import.meta.url),'utf8')).items;
   const store=createOccupancyStore(zones),rows=zones.map(z=>({...z,position:positions.find(p=>p.zoneId===z.id),occupancy:store.get(z.id)}));let shown=[];
   window.addEventListener('parking-candidates',event=>shown=event.detail);publishPlannerRows(rows);

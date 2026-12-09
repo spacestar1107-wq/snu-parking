@@ -1,7 +1,7 @@
-import {publishParkingMapRows,publishPlannerRows} from './parking-map-state.mjs?v=20261209-blue1';
-import {effectiveParkingPosition} from './parking-location-core.mjs?v=20261209-blue1';
-import {createOccupancyStore,parkingTypes} from './occupancy.mjs?v=20261209-blue1';
-import {occupancyEndpoint,occupancyPollIntervalMs} from './parking-config.js?v=20261209-blue1';
+import {publishParkingMapRows,publishPlannerRows} from './parking-map-state.mjs?v=20261209-compact1';
+import {effectiveParkingPosition} from './parking-location-core.mjs?v=20261209-compact1';
+import {createOccupancyStore,parkingTypes} from './occupancy.mjs?v=20261209-compact1';
+import {occupancyEndpoint,occupancyPollIntervalMs} from './parking-config.js?v=20261209-compact1';
 const $=id=>document.getElementById(id),labels={general:'일반',accessible:'장애인 전용',compact:'경차·하이브리드',charging:'전기차 충전'};
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 let zones=[],positions={},overrides={},occupancy,activeId;

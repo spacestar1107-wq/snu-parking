@@ -16,6 +16,8 @@ async function moduleFile(relative){
 for(const match of html.matchAll(/<script type="module" src="([^"]+)"/g))await moduleFile(match[1].split('?')[0]);
 for(const name of ['index.html','style.css'])await copyFile(path.join(root,name),path.join(out,name));
 for(const name of ['parking.json','parking-positions.json','destinations.json','campus-graph.zip'])await copyFile(path.join(root,'data',name),path.join(out,'data',name));
+await mkdir(path.join(out,'assets'),{recursive:true});
+await copyFile(path.join(root,'assets/parking-car.png'),path.join(out,'assets/parking-car.png'));
 // Cache the unmodified official symbol locally in the published artifact.
 // Keep the official remote URL as a fallback if the upstream site is unavailable.
 const symbol='https://identity.snu.ac.kr/webdata/uploads/identity/image/2021/06/page-1-01.png';
