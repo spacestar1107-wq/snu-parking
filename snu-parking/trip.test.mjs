@@ -16,14 +16,10 @@ test('실제 보행거리로 위장하지 않고 좌표의 직선거리로 정�
   assert.deepEqual(candidates.map(c=>c.id),['near','far']);assert.equal(candidates[0].distance,0);assert(candidates[1].distance>500);
   assert.deepEqual(parkingCandidates(rows,null),[]);
 });
-test('빈자리 미확인과 모의 만차를 구분하고 모든 관련 유형을 합친다',()=>{
-  const rows=[zone('a'),zone('b'),zone('c')];
-  const sim={a:{general:0},b:{general:2},c:{general:999}};
-  assert.deepEqual(parkingCandidates(rows,point,{},sim).map(c=>c.id),['b','c']);
-  assert.deepEqual(parkingCandidates(rows,point,{},sim,true).map(c=>c.id),['b']);
-  const [partial]=parkingCandidates([zone('a')],point,{compact:true},sim);
-  assert(partial.hasUnknown);assert.equal(partial.simulatedFree,0);
-  assert.deepEqual(parkingCandidates([zone('a')],point,{compact:true},{a:{general:0,compact:0}}),[]);
+test('선택한 차량에 해당하는 빈자리만 합산하고 만차 구역을 제외한다',()=>{
+  const rows=[zone('a',{occupancy:{occupied:{general:10,compact:0}}}),zone('b',{occupancy:{occupied:{general:2}}})];
+  assert.deepEqual(parkingCandidates(rows,point).map(c=>c.id),['b']);
+  const both=parkingCandidates(rows,point,{compact:true});assert.equal(both[0].available,4);assert.equal(both[0].used,10);
 });
 test('유형이 없는 구역, 좌표 미확인, 잘못된 위치 상태를 제외한다',()=>{
   const rows=[zone('a',{charging:0}),zone('b',{position:null}),zone('c',{position:{...point,status:'unassigned'}})];

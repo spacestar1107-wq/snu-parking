@@ -50,7 +50,7 @@ test('P 표시를 클릭하면 정확한 구역 묶음을 전달하고 새 표�
   const fake=fakeSDK(),map={},selected=[];const layer=createParkingOverlayLayer(map,fake.sdk,{documentObject,onSelectGroup:g=>selected.push(g)});
   const groups=parkingGroupsForMap(rows.filter(r=>['PK002','PK003'].includes(r.id)));
   layer.render(groups);assert.equal(fake.overlays.length,1);const original=fake.overlays[0];
-  assert.equal(original.options.content.textContent,'P 2');assert.match(original.options.content.className,/proxy/);
+  assert.equal(original.options.content.textContent,'P');assert.equal(original.options.content.className,'parking-map-pin');assert(!original.options.content.title.includes('임시'));
   original.options.content.onclick({stopPropagation(){}});assert.equal(selected[0],groups[0]);
   layer.render([]);assert.equal(original.history.at(-1),null);
 });

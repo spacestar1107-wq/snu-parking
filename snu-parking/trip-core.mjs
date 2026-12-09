@@ -1,5 +1,4 @@
-import {validParkingPoint} from './parking-location-core.mjs?v=20261209-min1';
-import {simulatedVacancy} from './core.mjs?v=20261209-min1';
+import {validParkingPoint} from './parking-location-core.mjs?v=20261209-clean1';
 
 export function eligibleTypes({fuel='ordinary',compact=false,accessible=false,charging=false}={}) {
   if(charging)return fuel==='electric'?['charging']:[];
@@ -10,16 +9,15 @@ export function straightDistance(a,b) {
   const rad=Math.PI/180,x=(a.longitude-b.longitude)*rad*Math.cos((a.latitude+b.latitude)*rad/2),y=(a.latitude-b.latitude)*rad;
   return Math.hypot(x,y)*6371000;
 }
-export function parkingCandidates(rows,destination,profile={},simulation={},onlySimulated=false) {
+export function parkingCandidates(rows,destination,profile={}) {
   if(!validParkingPoint(destination))return [];
   const types=eligibleTypes(profile);
   return rows.flatMap(zone=>{
     if(!validParkingPoint(zone.position)||!['user_placed','building_proxy'].includes(zone.position.status))return [];
-    const spaces=types.filter(type=>zone[type]>0).map(type=>({type,capacity:zone[type],vacancy:simulatedVacancy(simulation,zone,type)}));
-    if(!spaces.length)return [];
-    const known=spaces.filter(s=>s.vacancy!==null),free=known.reduce((n,s)=>n+s.vacancy,0);
-    if((known.length===spaces.length&&free===0)||(onlySimulated&&free===0))return [];
-    return [{...zone,spaces,distance:straightDistance(zone.position,destination),simulatedFree:known.length?free:null,hasUnknown:known.length<spaces.length}];
+    const spaces=types.filter(type=>zone[type]>0).map(type=>{const used=zone.occupancy?.occupied?.[type]??0;return {type,capacity:zone[type],used,available:zone[type]-used};});
+    const available=spaces.reduce((n,s)=>n+s.available,0),used=spaces.reduce((n,s)=>n+s.used,0);
+    if(!spaces.length||available<=0)return [];
+    return [{...zone,spaces,distance:straightDistance(zone.position,destination),available,used}];
   }).sort((a,b)=>a.distance-b.distance||a.id.localeCompare(b.id));
 }
 export function routeLink(from,to,mode) {

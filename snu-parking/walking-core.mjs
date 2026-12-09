@@ -1,5 +1,5 @@
-import {buildMoreadoreGraph} from './moreadore-graph.mjs?v=20261209-min1';
-import {validParkingPoint} from './parking-location-core.mjs?v=20261209-min1';
+import {buildMoreadoreGraph} from './moreadore-graph.mjs?v=20261209-clean1';
+import {validParkingPoint} from './parking-location-core.mjs?v=20261209-clean1';
 
 const allowed=new Set(['footway','path','steps','pedestrian','living_street','residential','service','unclassified','tertiary','tertiary_link','secondary','secondary_link','primary','primary_link','track','road','cycleway']);
 const denied=new Set(['no','private','customers','delivery','agricultural','forestry']);

@@ -1,9 +1,8 @@
-import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs?v=20261209-min1';
-import {createKakaoMapView} from './kakao-map.mjs?v=20261209-min1';
-import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-min1';
-import {subscribeParkingMapRows} from './parking-map-state.mjs?v=20261209-min1';
-import {parkingGroupsForMap} from './parking-map-core.mjs?v=20261209-min1';
-import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-min1';
+import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs?v=20261209-clean1';
+import {createKakaoMapView} from './kakao-map.mjs?v=20261209-clean1';
+import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-clean1';
+import {subscribeParkingMapRows} from './parking-map-state.mjs?v=20261209-clean1';
+import {parkingGroupsForMap} from './parking-map-core.mjs?v=20261209-clean1';
 const $=id=>document.getElementById(id);
 let items=[];
 let selectionRevision=0;
@@ -15,7 +14,7 @@ function showParkingGroup(group){
   const heading=document.createElement('p');heading.textContent='가까이 모인 주차 구역 중 선택해 주세요.';host.append(heading);
   for(const zone of group.zones){
     const button=document.createElement('button');button.type='button';
-    button.textContent=`${zone.name} · 전체 ${zone.capacity}면 · ${parkingPositionLabel(zone.position)}`;
+    button.textContent=`${zone.name} · 전체 ${zone.capacity}면 · 빈자리 ${zone.occupancy?.available??zone.capacity}면 · 사용 중 ${zone.occupancy?.used??0}면`;
     button.onclick=()=>openParkingZone(zone.id);host.append(button);
   }
   host.hidden=false;host.querySelector('button')?.focus();
@@ -24,21 +23,21 @@ const mapView=createKakaoMapView($('destinationMap'),{loadSDK:loadKakaoSDK,onSel
 subscribeParkingMapRows(rows=>{
   const groups=parkingGroupsForMap(plannerRows??[]),count=groups.reduce((sum,g)=>sum+g.zones.length,0);
   mapView.setParkingGroups(groups);
-  $('mapParkingCount').textContent=`현재 목록에서 주차 ${count}개 구역 표시 · 가까운 지점은 묶어서 표시`;
+  $('mapParkingCount').textContent=`주차 구역 ${count}곳`;
   $('mapParkingChoices').hidden=true;$('mapParkingChoices').replaceChildren();
 });
 window.addEventListener('parking-candidates',event=>{
   plannerRows=event.detail;
   const groups=parkingGroupsForMap(plannerRows);mapView.setParkingGroups(groups);
-  $('mapParkingCount').textContent=`최단 주차 후보 ${plannerRows.length}개 구역 표시 · 가까운 지점은 묶어서 표시`;
+  $('mapParkingCount').textContent=`가장 가까운 주차 구역 ${plannerRows.length}곳`;
 });
 window.addEventListener('walking-route-selected',event=>{
   mapView.setWalkingRoute(event.detail?.route??null);
   $('walkingRouteLegend').hidden=!event.detail;
   const isMoreadore=event.detail?.sourceKind==='moreadore';
-  $('routeSourceCredit').textContent=isMoreadore?'연결망 자료: More Adore Campus Map · 속성 미확인':'경로 자료 © OpenStreetMap contributors · ODbL';
+  $('routeSourceCredit').textContent=isMoreadore?'지도 자료: More Adore Campus Map':'© OpenStreetMap contributors · ODbL';
   $('routeSourceCredit').href=isMoreadore?'https://map.moreadorecampus.com/':'https://www.openstreetmap.org/copyright';
-  $('routeNetworkLabel').textContent=isMoreadore?'제공 그래프 연결 경로 · 통행·계단 속성 미확인':'보행로 자료에 따른 경로';
+  $('routeNetworkLabel').textContent='도보 경로';
   $('walkingRouteTitle').textContent=event.detail?event.detail.name+' → '+$('destinationName').textContent:'';
 });
 window.addEventListener('resize',()=>mapView.resize());
@@ -69,8 +68,7 @@ $('destinationSelect').addEventListener('change',async()=>{
   $('mapParkingChoices').hidden=true;$('mapParkingChoices').replaceChildren();
   const links=destinationMapLinks(item);
   $('destinationName').textContent=`${item.buildingNumber?item.buildingNumber+'동 · ':''}${item.name}`;
-  $('destinationCoordinate').textContent=`위도 ${item.latitude.toFixed(6)} / 경도 ${item.longitude.toFixed(6)}`;
-  $('destinationMap').setAttribute('aria-label',item.name+' 대표 위치 카카오맵');
+  $('destinationMap').setAttribute('aria-label',item.name+' 카카오맵');
   $('destinationMapLink').href=links.full;$('destinationDetail').hidden=false;
   $('destinationMapStatus').hidden=false;$('destinationMapStatus').textContent='카카오 지도를 불러오는 중…';
   try{
@@ -85,7 +83,6 @@ $('destinationSelect').addEventListener('change',async()=>{
 try{
   const response=await fetch('./data/destinations.json',{cache:'no-store'});if(!response.ok)throw new Error('데이터 불러오기 실패');
   const data=await response.json();items=data.items;
-  $('destinationCoverage').textContent=`등록 목적지 ${data.count}개 · 일부 건물 미확인`;
   $('destinationSearch').disabled=false;populate();
 }catch{
   $('destinationCount').textContent='목적지 정보를 불러오지 못했어요. 새로고침하거나 데이터 파일을 확인해 주세요.';
