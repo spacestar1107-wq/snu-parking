@@ -41,3 +41,8 @@ dialog{border:1px solid var(--border);border-radius:20px;width:calc(100% - 32px)
 .section-emphasis{display:inline-block;max-width:100%;padding:9px 15px;border:1px solid #c6d5ec;border-radius:12px;background:#eaf1fc;color:var(--blue);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;vertical-align:top}
 .vehicle-grid label[for="vehicleFuel"],.vehicle-grid .field-title{color:var(--blue)}
 @media(max-width:720px){.section-emphasis{padding:8px 12px;border-radius:10px}}
+
+/* Give the app name a stronger presence beside the crest. */
+.brand{font-size:1.65rem}
+@media(max-width:720px){.brand{font-size:1.35rem}}
+@media(max-width:380px){.brand{font-size:1.15rem}}
