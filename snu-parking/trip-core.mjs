@@ -1,5 +1,5 @@
-import {validParkingPoint} from './parking-location-core.mjs?v=20261209-share1';
-import {simulatedVacancy} from './core.mjs?v=20261209-share1';
+import {validParkingPoint} from './parking-location-core.mjs?v=20261209-min1';
+import {simulatedVacancy} from './core.mjs?v=20261209-min1';
 
 export function eligibleTypes({fuel='ordinary',compact=false,accessible=false,charging=false}={}) {
   if(charging)return fuel==='electric'?['charging']:[];
@@ -27,4 +27,13 @@ export function routeLink(from,to,mode) {
   if(!validParkingPoint(from)||!validParkingPoint(to))throw new Error('출발지와 도착지를 확인해 주세요.');
   const part=point=>`${encodeURIComponent(point.name||'선택한 위치')},${point.latitude},${point.longitude}`;
   return `https://map.kakao.com/link/by/${mode}/${part(from)}/${part(to)}`;
+}
+
+// Micrometre tolerance handles floating-point noise, not rounded display distances.
+export function shortestCandidates(candidates,{walking=false}={}){
+  const value=row=>walking?row.walking?.distance:row.distance;
+  const valid=candidates.filter(row=>Number.isFinite(value(row))&&value(row)>=0);
+  if(!valid.length)return [];
+  const minimum=Math.min(...valid.map(value));
+  return valid.filter(row=>Math.abs(value(row)-minimum)<=1e-6);
 }

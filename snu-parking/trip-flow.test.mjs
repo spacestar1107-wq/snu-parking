@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 
 // Exercise the controller with DOM/GPS adapters; this is not a visual SDK test.
-test('입력 → 후보 표시 → GPS 출발지 → 자동차·도보 링크 → 차량 조건 변경 흐름',async()=>{
+test('고정 진입문 → 최단 후보만 표시 → 자동차·도보 링크 → 조건 변경 흐름',async()=>{
   class Element extends EventTarget {
     constructor(tag='div'){super();this.tagName=tag;this.children=[];this.value='';this.checked=false;this.hidden=false;}
     append(...children){this.children.push(...children);}
@@ -19,11 +19,14 @@ test('입력 → 후보 표시 → GPS 출발지 → 자동차·도보 링크 �
   globalThis.localStorage={getItem:()=>null,setItem:key=>storedKeys.push(key)};
   let networkResponse=null;
   globalThis.fetch=async()=>({ok:true,json:async()=>networkResponse});
-  let gpsSuccess;
-  Object.defineProperty(globalThis,'navigator',{configurable:true,value:{geolocation:{getCurrentPosition:success=>gpsSuccess=success}}});
+  const maps={load(callback){callback();},Map:class{},LatLng:class{},Marker:class{},services:{Status:{OK:'OK'},Places:class{
+    keywordSearch(query,callback){const back=query.includes('후문');callback([{id:back?'back':'front',place_name:back?'서울대학교 후문':'서울대학교 정문',y:back?'37.465':'37.466',x:back?'126.96':'126.948'}],'OK');}
+  }}};
+  window.kakao={maps};get('entrance').value='front';
   get('vehicleFuel').value='ordinary';
-  await import('./trip.js?v=20261209-share1');
-  const {publishPlannerRows}=await import('./parking-map-state.mjs?v=20261209-share1');
+  await import('./trip.js?v=20261209-min1');
+  await new Promise(setImmediate);
+  const {publishPlannerRows}=await import('./parking-map-state.mjs?v=20261209-min1');
   const rows=JSON.parse(await readFile(new URL('./data/parking.json',import.meta.url),'utf8'));
   const data=JSON.parse(await readFile(new URL('./data/parking-positions.json',import.meta.url),'utf8'));
   const positions=new Map(data.items.map(p=>[p.zoneId,p]));
@@ -32,12 +35,15 @@ test('입력 → 후보 표시 → GPS 출발지 → 자동차·도보 링크 �
   const destination={name:'목적지 / A',latitude:37.46,longitude:126.953};
   window.dispatchEvent(new CustomEvent('destination-selected',{detail:destination}));
   get('findParking').onclick();
-  assert.equal(get('tripCards').children.length,6);assert(shown.length>6);
+  assert(get('tripCards').children.length>=1);assert.equal(get('tripCards').children.length,shown.length);
+  const {parkingCandidates,shortestCandidates}=await import('./trip-core.mjs?v=20261209-min1');
+  const expected=shortestCandidates(parkingCandidates(rows.map(r=>({...r,position:positions.get(r.id)})),destination));
+  assert.deepEqual(shown.map(r=>r.id),expected.map(r=>r.id));
   const links=()=>get('tripCards').children[0].children.at(-1).children.filter(e=>e.tagName==='a');
-  assert.equal(links().length,1);assert(links()[0].href.includes('/walk/'));
-  get('locateMe').onclick();gpsSuccess({coords:{latitude:37.46,longitude:126.95,accuracy:12}});
-  assert.equal(links().length,2);assert(links()[0].href.includes('/car/'));
-  assert(links()[0].href.includes(',37.46,126.95/'));
+  assert.equal(links().length,2);assert(links()[0].href.includes('/car/'));assert(links()[0].href.includes(',37.466,126.948/'));
+  const frontCandidates=shown.map(r=>r.id);
+  get('entrance').value='back';get('entrance').dispatchEvent(new Event('change'));await new Promise(setImmediate);
+  assert(links()[0].href.includes(',37.465,126.96/'));assert.deepEqual(shown.map(r=>r.id),frontCandidates);
   get('vehicleFuel').value='electric';get('vehicleFuel').dispatchEvent(new Event('change'));
   assert.equal(get('vehicleCharging').disabled,false);
   get('vehicleCharging').checked=true;get('vehicleCharging').dispatchEvent(new Event('change'));

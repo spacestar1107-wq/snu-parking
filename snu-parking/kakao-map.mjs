@@ -1,6 +1,6 @@
-import {createWalkingRouteLayer} from './walking-layer.mjs?v=20261209-share1';
-import {destinationMapLinks} from './destination-core.mjs?v=20261209-share1';
-import {createParkingOverlayLayer} from './parking-overlays.mjs?v=20261209-share1';
+import {createWalkingRouteLayer} from './walking-layer.mjs?v=20261209-min1';
+import {destinationMapLinks} from './destination-core.mjs?v=20261209-min1';
+import {createParkingOverlayLayer} from './parking-overlays.mjs?v=20261209-min1';
 
 export function createKakaoSDKLoader({appKey,windowObject=globalThis.window,documentObject=globalThis.document,timeoutMs=20000}) {
   let cached;
@@ -27,7 +27,7 @@ export function createKakaoSDKLoader({appKey,windowObject=globalThis.window,docu
       if(windowObject.kakao?.maps?.load){initialize();return;}
       script=documentObject.createElement('script');script.async=true;
       const url=new URL('https://dapi.kakao.com/v2/maps/sdk.js');
-      url.search=new URLSearchParams({appkey:appKey,autoload:'false'}).toString();
+      url.search=new URLSearchParams({appkey:appKey,autoload:'false',libraries:'services'}).toString();
       script.src=url.href;script.onload=initialize;
       script.onerror=()=>finish(new Error('카카오 지도를 불러오지 못했어요. 네트워크와 키 설정을 확인해 주세요.'));
       documentObject.head.append(script);

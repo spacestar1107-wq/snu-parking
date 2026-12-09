@@ -1,9 +1,9 @@
-import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs?v=20261209-share1';
-import {createKakaoMapView} from './kakao-map.mjs?v=20261209-share1';
-import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-share1';
-import {subscribeParkingMapRows} from './parking-map-state.mjs?v=20261209-share1';
-import {parkingGroupsForMap} from './parking-map-core.mjs?v=20261209-share1';
-import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-share1';
+import {filterDestinations,destinationLabel,destinationMapLinks} from './destination-core.mjs?v=20261209-min1';
+import {createKakaoMapView} from './kakao-map.mjs?v=20261209-min1';
+import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-min1';
+import {subscribeParkingMapRows} from './parking-map-state.mjs?v=20261209-min1';
+import {parkingGroupsForMap} from './parking-map-core.mjs?v=20261209-min1';
+import {parkingPositionLabel} from './parking-location-core.mjs?v=20261209-min1';
 const $=id=>document.getElementById(id);
 let items=[];
 let selectionRevision=0;
@@ -22,7 +22,7 @@ function showParkingGroup(group){
 }
 const mapView=createKakaoMapView($('destinationMap'),{loadSDK:loadKakaoSDK,onSelectParkingGroup:showParkingGroup});
 subscribeParkingMapRows(rows=>{
-  const groups=parkingGroupsForMap(plannerRows??rows),count=groups.reduce((sum,g)=>sum+g.zones.length,0);
+  const groups=parkingGroupsForMap(plannerRows??[]),count=groups.reduce((sum,g)=>sum+g.zones.length,0);
   mapView.setParkingGroups(groups);
   $('mapParkingCount').textContent=`현재 목록에서 주차 ${count}개 구역 표시 · 가까운 지점은 묶어서 표시`;
   $('mapParkingChoices').hidden=true;$('mapParkingChoices').replaceChildren();
@@ -30,7 +30,7 @@ subscribeParkingMapRows(rows=>{
 window.addEventListener('parking-candidates',event=>{
   plannerRows=event.detail;
   const groups=parkingGroupsForMap(plannerRows);mapView.setParkingGroups(groups);
-  $('mapParkingCount').textContent=`조건에 맞는 주차 후보 ${plannerRows.length}개 구역 표시 · 가까운 지점은 묶어서 표시`;
+  $('mapParkingCount').textContent=`최단 주차 후보 ${plannerRows.length}개 구역 표시 · 가까운 지점은 묶어서 표시`;
 });
 window.addEventListener('walking-route-selected',event=>{
   mapView.setWalkingRoute(event.detail?.route??null);

@@ -1,6 +1,6 @@
-import {readMoreadoreFile} from './moreadore-graph.mjs?v=20261209-share1';
-import {buildWalkingGraph} from './walking-core.mjs?v=20261209-share1';
-export function createWalkingData({onChange,documentObject=globalThis.document,storage=globalThis.localStorage,fetcher=globalThis.fetch,autoLoad=true,bundledUrl='./data/campus-graph.zip?v=20261209-share1'}){
+import {readMoreadoreFile} from './moreadore-graph.mjs?v=20261209-min1';
+import {buildWalkingGraph} from './walking-core.mjs?v=20261209-min1';
+export function createWalkingData({onChange,documentObject=globalThis.document,storage=globalThis.localStorage,fetcher=globalThis.fetch,autoLoad=true,bundledUrl='./data/campus-graph.zip?v=20261209-min1'}){
   const $=id=>documentObject.getElementById(id),key='snu-walking-data-v2';let data,revision=0;
   function accept(next){
     if(next?.remark)throw new Error('불완전한 OSM 응답이에요. 다시 받아 주세요.');

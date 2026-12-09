@@ -37,3 +37,13 @@ test('자동차와 도보 URL은 이름을 인코딩하고 출발지·도착지 
   assert(walk.includes('/walk/'+encodeURIComponent(b.name)));
   assert.throws(()=>routeLink(a,b,'bus'));assert.throws(()=>routeLink(null,b,'car'));
 });
+
+test('최단 계산 거리의 후보만 표시하고 동률은 모두 보존한다',async()=>{
+  const {shortestCandidates}=await import('./trip-core.mjs');
+  const rows=[{id:'far',distance:100.4},{id:'b',distance:100},{id:'a',distance:100},{id:'rounded',distance:100.01}];
+  assert.deepEqual(shortestCandidates(rows).map(r=>r.id),['b','a']);
+  assert.deepEqual(shortestCandidates([]),[]);
+  assert.deepEqual(shortestCandidates([{distance:NaN},{distance:-1}]),[]);
+  assert.equal(shortestCandidates([{distance:100},{distance:100+1e-8}]).length,2);
+  assert.deepEqual(shortestCandidates([{id:'near-straight',distance:1,walking:{distance:200}},{id:'near-walk',distance:100,walking:{distance:120}}],{walking:true}).map(r=>r.id),['near-walk']);
+});
