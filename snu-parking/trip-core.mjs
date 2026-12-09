@@ -1,4 +1,4 @@
-import {validParkingPoint} from './parking-location-core.mjs?v=20261209-compact1';
+import {validParkingPoint} from './parking-location-core.mjs?v=20261209-type1';
 
 export function eligibleTypes({fuel='ordinary',compact=false,accessible=false,charging=false}={}) {
   if(charging)return fuel==='electric'?['charging']:[];

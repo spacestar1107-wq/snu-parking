@@ -1,8 +1,8 @@
-import {buildWalkingGraph,createWalkingRouter,rankByWalking} from './walking-core.mjs?v=20261209-compact1';
-import {createWalkingData} from './walking-data.js?v=20261209-compact1';
-import {subscribePlannerRows} from './parking-map-state.mjs?v=20261209-compact1';
-import {parkingCandidates,routeLink,shortestCandidates} from './trip-core.mjs?v=20261209-compact1';
-import {createOriginPicker} from './origin-picker.js?v=20261209-compact1';
+import {buildWalkingGraph,createWalkingRouter,rankByWalking} from './walking-core.mjs?v=20261209-type1';
+import {createWalkingData} from './walking-data.js?v=20261209-type1';
+import {subscribePlannerRows} from './parking-map-state.mjs?v=20261209-type1';
+import {parkingCandidates,routeLink,shortestCandidates} from './trip-core.mjs?v=20261209-type1';
+import {createOriginPicker} from './origin-picker.js?v=20261209-type1';
 const $=id=>document.getElementById(id),labels={general:'일반',compact:'경차·하이브리드',accessible:'장애인 전용',charging:'전기차 충전'};
 let rows=[],destination=null,submitted=false,mapData=null,graph=null;
 const origin=createOriginPicker({onChange:()=>{if(submitted)render();}});
@@ -24,9 +24,9 @@ function render(){
     const specs=node('div',undefined,'trip-specs');for(const space of zone.spaces)specs.append(node('span',`${labels[space.type]} 빈자리 ${space.available}면`));card.append(specs);
     const actions=node('div',undefined,'trip-actions'),parking={...zone.position,name:zone.name};
     function route(text,from,to,mode){const a=node('a',text);a.href=routeLink(from,to,mode);a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',zone.name+' '+text+' · 카카오맵 새 창');actions.append(a);}
-    if(origin.get())route(origin.gate().name+' → 주차 · 자동차',origin.get(),parking,'car');
-    else {const button=node('button','출입구 위치 다시 확인');button.type='button';button.onclick=()=>{$('retryGate').click();$('entrance').focus();};actions.append(button);}
-    route('주차 → 목적지 · 도보',parking,destination,'walk');
+    if(origin.get())route('카카오맵 자동차 경로 · '+origin.gate().name+' → 주차',origin.get(),parking,'car');
+    else {const pending=node('span',origin.status()==='error'?'카카오맵 자동차 경로를 불러오지 못했어요. 진입문을 다시 선택해 주세요.':'카카오맵 자동차 경로를 준비하고 있어요.','route-pending');actions.append(pending);}
+    route('카카오맵 도보 경로 · 주차 → 목적지',parking,destination,'walk');
     if(zone.walking){const button=node('button','지도에서 도보 경로 보기');button.type='button';button.onclick=()=>{window.dispatchEvent(new CustomEvent('walking-route-selected',{detail:{route:zone.walking,name:zone.name,sourceKind:mapData?.schema==='snu-moreadore-graph-v1'?'moreadore':'osm'}}));$('destinationMap').scrollIntoView({behavior:'smooth',block:'center'});};actions.append(button);}
     const details=node('button','주차 구역 상세');details.type='button';details.onclick=()=>window.dispatchEvent(new CustomEvent('parking-zone-open',{detail:{id:zone.id}}));actions.append(details);card.append(actions);host.append(card);
   }

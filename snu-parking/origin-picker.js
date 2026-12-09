@@ -1,11 +1,10 @@
-import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-compact1';
-import {gates,gatePlace} from './gate-core.mjs?v=20261209-compact1';
+import {loadKakaoSDK} from './kakao-runtime.js?v=20261209-type1';
+import {gates,gatePlace} from './gate-core.mjs?v=20261209-type1';
 export function createOriginPicker({onChange,documentObject=globalThis.document,loadSDK=loadKakaoSDK,timeoutMs=12000}){
-  const $=id=>documentObject.getElementById(id),cache=new Map();let point,revision=0;
+  const $=id=>documentObject.getElementById(id),cache=new Map();let point,revision=0,state='loading';
   const selected=()=>gates[$('entrance').value]||gates.front;
   async function resolve(){
-    const gate=selected(),token=++revision;point=undefined;onChange(null);
-    $('originStatus').textContent=gate.label+'의 지도 위치를 확인하고 있어요…';
+    const gate=selected(),token=++revision;point=undefined;state='loading';onChange(null);
     try{
       let found=cache.get(gate.id);
       if(!found){
@@ -23,12 +22,12 @@ export function createOriginPicker({onChange,documentObject=globalThis.document,
         cache.set(gate.id,found);
       }
       if(token!==revision)return;
-      point=found;$('originStatus').textContent=gate.label+' 출발 · 지도 장소: '+found.placeName;
+      point=found;state='ready';
       onChange(point);
-    }catch(error){if(token===revision){$('originStatus').textContent=error.message+' 출입구 위치 다시 확인을 눌러 주세요.';onChange(null);}}
+    }catch{if(token===revision){state='error';onChange(null);}}
   }
-  $('entrance').addEventListener('change',resolve);$('retryGate').onclick=resolve;
+  $('entrance').addEventListener('change',resolve);
   // Defer notification until the caller has received this controller.
   const ready=Promise.resolve().then(resolve);
-  return {get:()=>point,gate:()=>selected(),ready};
+  return {get:()=>point,gate:()=>selected(),status:()=>state,ready};
 }
